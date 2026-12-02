@@ -1,4 +1,4 @@
-"""Fetch candidate papers from arXiv, bioRxiv/medRxiv, OpenAlex and OpenReview.
+"""Fetch candidate papers from arXiv, bioRxiv/medRxiv, OpenAlex and the neurips.cc accepted-papers list.
 
 Every fetcher returns a list of dicts with a common schema (see `paper()`),
 and never raises: a failing source is logged and skipped.
@@ -245,49 +245,6 @@ def openalex_lookup_arxiv(arxiv_id: str, mailto: str = "") -> dict | None:
         return None
 
 
-# ---------------------------------------------------------------- OpenReview
-def _openreview_headers() -> dict:
-    """Log in if OPENREVIEW_USERNAME / OPENREVIEW_PASSWORD are set (anonymous access is often refused)."""
-    import os
-    user, pw = os.environ.get("OPENREVIEW_USERNAME"), os.environ.get("OPENREVIEW_PASSWORD")
-    if not (user and pw):
-        return {}
-    r = requests.post("https://api2.openreview.net/login", json={"id": user, "password": pw}, headers=UA, timeout=60)
-    r.raise_for_status()
-    return {"Authorization": f"Bearer {r.json()['token']}"}
-
-
-def fetch_openreview(cfg: dict, cutoff: dt.date) -> list[dict]:
-    out = []
-    auth = _openreview_headers()
-    for vid in cfg["sources"]["openreview"].get("venue_ids", []):
-        offset = 0
-        while True:
-            r = _get("https://api2.openreview.net/notes",
-                     params={"content.venueid": vid, "limit": 1000, "offset": offset}, extra_headers=auth)
-            notes = r.json().get("notes", [])
-            for n in notes:
-                ct = n.get("content", {})
-                v = lambda k: (ct.get(k) or {}).get("value", "") if isinstance(ct.get(k), dict) else ct.get(k, "")  # noqa: E731
-                fid = n.get("forum") or n["id"]
-                out.append(paper(
-                    id=f"openreview:{fid}", source="OpenReview",
-                    title=v("title"), abstract=v("abstract"),
-                    authors=v("authors") or [], published=dt.date.fromtimestamp((n.get("pdate") or n.get("cdate", 0)) / 1000).isoformat(),
-                    venue=v("venue") or vid, venue_text=v("venue") or vid,
-                    url_abs=f"https://openreview.net/forum?id={fid}",
-                    url_pdf=f"https://openreview.net/pdf?id={fid}",
-                    url_notebook=f"https://openreview.net/forum?id={fid}",
-                    fulltext_url=f"https://openreview.net/pdf?id={fid}",
-                ))
-            if len(notes) < 1000:
-                break
-            offset += 1000
-            time.sleep(1)
-    log.info("OpenReview: %d candidates (pre-keyword filter)", len(out))
-    return out
-
-
 # ---------------------------------------------------------------- NeurIPS accepted-papers list
 def fetch_neurips_site(cfg: dict, cutoff: dt.date) -> list[dict]:
     """Accepted papers from neurips.cc's virtual-site data file (no date filter; seen-state handles repeats)."""
@@ -355,7 +312,6 @@ FETCHERS = {
     "arxiv": fetch_arxiv,
     "biorxiv": fetch_biorxiv,
     "openalex": fetch_openalex,
-    "openreview": fetch_openreview,
 }
 
 

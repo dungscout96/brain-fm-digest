@@ -84,11 +84,6 @@ sources:
   neurips_site:        # neurips.cc accepted-papers list; no date filter (anything not yet seen is new)
     enabled: true
     years: [2026]
-  openreview:          # accepted papers; no date filter (anything not yet seen is new)
-    enabled: true
-    venue_ids:
-      - NeurIPS.cc/2026/Conference
-      # add workshop venue ids here, e.g. NeurIPS.cc/2026/Workshop/<Name>
 
 # Venue tiers — case-insensitive regexes matched against venue / journal-ref / acceptance comment.
 # Workshops are always T3. Text like "under review" / "submitted to" never counts as acceptance.

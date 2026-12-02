@@ -9,7 +9,7 @@ A daily, ranked and critically screened digest of new papers on **brain / neural
 
 | Step | How |
 |---|---|
-| Fetch | neurips.cc accepted-papers list (NeurIPS 2026 backlog, all dates), arXiv RSS (latest announcement) + arXiv API, bioRxiv/medRxiv API, OpenAlex (published journals/conferences), OpenReview (accepted NeurIPS 2026 papers) |
+| Fetch | neurips.cc accepted-papers list (NeurIPS 2026 backlog, all dates), arXiv RSS (latest announcement) + arXiv API, bioRxiv/medRxiv API, OpenAlex (published journals/conferences) |
 | Prefilter | keyword match (modality AND method terms) — no model |
 | Dedup + memory | title-normalised merge across sources; `state/seen.json` so nothing repeats |
 | Screen | cheap model (Haiku) on abstracts → relevant? theme, modality |
@@ -24,8 +24,6 @@ lives in [`config.yaml`](config.yaml).
 ## Setup (one time)
 
 1. **API key:** Settings → Secrets and variables → Actions → New repository secret → `ANTHROPIC_API_KEY`.
-   Optional: `OPENREVIEW_USERNAME` / `OPENREVIEW_PASSWORD` (your OpenReview login) — OpenReview refuses
-   anonymous API calls from GitHub's servers, so without these the OpenReview source is skipped.
 2. **Pages:** Settings → Pages → Source: *Deploy from a branch* → `main` / `/docs`.
 3. **First run:** Actions → *Brain FM digest* → *Run workflow* → `lookback_days: 28` for a backlog.
 

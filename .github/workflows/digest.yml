@@ -35,8 +35,6 @@ jobs:
       - name: Run digest
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          OPENREVIEW_USERNAME: ${{ secrets.OPENREVIEW_USERNAME }}
-          OPENREVIEW_PASSWORD: ${{ secrets.OPENREVIEW_PASSWORD }}
           LOOKBACK: ${{ inputs.lookback_days }}
           LIMIT_ASSESS: ${{ inputs.limit_assess }}
         run: |
