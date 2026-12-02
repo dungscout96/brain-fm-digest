@@ -29,10 +29,10 @@ def paper(**kw) -> dict:
     return base
 
 
-def _get(url, params=None, timeout=60, tries=3):
+def _get(url, params=None, timeout=60, tries=3, extra_headers=None):
     for i in range(tries):
         try:
-            r = requests.get(url, params=params, headers=UA, timeout=timeout)
+            r = requests.get(url, params=params, headers={**UA, **(extra_headers or {})}, timeout=timeout)
             if r.status_code == 429 or r.status_code >= 500:
                 raise requests.HTTPError(f"{r.status_code}")
             r.raise_for_status()
@@ -68,7 +68,7 @@ def fetch_arxiv(cfg: dict, cutoff: dt.date) -> list[dict]:
     out, start, page = [], 0, 100
     while start < c.get("max_results", 400):
         r = _get(
-            "http://export.arxiv.org/api/query",
+            "https://export.arxiv.org/api/query",
             params=dict(search_query=q, start=start, max_results=page,
                         sortBy="submittedDate", sortOrder="descending"),
         )
@@ -105,6 +105,41 @@ def fetch_arxiv(cfg: dict, cutoff: dt.date) -> list[dict]:
         start += page
         time.sleep(3)  # arXiv API etiquette
     log.info("arXiv: %d candidates", len(out))
+    return out
+
+
+def fetch_arxiv_rss(cfg: dict, cutoff: dt.date) -> list[dict]:
+    """Latest arXiv announcement for the configured categories (one request; works where the API is blocked)."""
+    cats = "+".join(cfg["sources"]["arxiv"]["categories"])
+    r = _get(f"https://rss.arxiv.org/rss/{cats}")
+    root = ET.fromstring(r.content)
+    dc = "{http://purl.org/dc/elements/1.1/}"
+    ns_arxiv = "{http://arxiv.org/schemas/atom}"
+    out = []
+    for it in root.iter("item"):
+        if (it.findtext(f"{ns_arxiv}announce_type") or "new").strip() not in ("new", "cross"):
+            continue
+        desc = it.findtext("description") or ""
+        m = re.search(r"arXiv:(\d{4}\.\d{4,5})(v\d+)?", desc) or re.search(r"(\d{4}\.\d{4,5})", it.findtext("link") or "")
+        if not m:
+            continue
+        aid = m.group(1)
+        abstract = desc.split("Abstract:", 1)[-1]
+        pub = it.findtext("pubDate") or ""
+        try:
+            published = dt.datetime.strptime(pub[:16], "%a, %d %b %Y").date().isoformat()
+        except ValueError:
+            published = dt.date.today().isoformat()
+        out.append(paper(
+            id=f"arxiv:{aid}", source="arXiv",
+            title=it.findtext("title") or "", abstract=abstract,
+            authors=[a.strip() for a in (it.findtext(f"{dc}creator") or "").split(",") if a.strip()],
+            published=published,
+            url_abs=f"https://arxiv.org/abs/{aid}", url_pdf=f"https://arxiv.org/pdf/{aid}",
+            url_notebook=f"https://arxiv.org/abs/{aid}", fulltext_url=f"https://arxiv.org/html/{aid}",
+            arxiv_id=aid,
+        ))
+    log.info("arXiv RSS: %d candidates (pre-keyword filter)", len(out))
     return out
 
 
@@ -211,13 +246,25 @@ def openalex_lookup_arxiv(arxiv_id: str, mailto: str = "") -> dict | None:
 
 
 # ---------------------------------------------------------------- OpenReview
+def _openreview_headers() -> dict:
+    """Log in if OPENREVIEW_USERNAME / OPENREVIEW_PASSWORD are set (anonymous access is often refused)."""
+    import os
+    user, pw = os.environ.get("OPENREVIEW_USERNAME"), os.environ.get("OPENREVIEW_PASSWORD")
+    if not (user and pw):
+        return {}
+    r = requests.post("https://api2.openreview.net/login", json={"id": user, "password": pw}, headers=UA, timeout=60)
+    r.raise_for_status()
+    return {"Authorization": f"Bearer {r.json()['token']}"}
+
+
 def fetch_openreview(cfg: dict, cutoff: dt.date) -> list[dict]:
     out = []
+    auth = _openreview_headers()
     for vid in cfg["sources"]["openreview"].get("venue_ids", []):
         offset = 0
         while True:
             r = _get("https://api2.openreview.net/notes",
-                     params={"content.venueid": vid, "limit": 1000, "offset": offset})
+                     params={"content.venueid": vid, "limit": 1000, "offset": offset}, extra_headers=auth)
             notes = r.json().get("notes", [])
             for n in notes:
                 ct = n.get("content", {})
@@ -242,6 +289,7 @@ def fetch_openreview(cfg: dict, cutoff: dt.date) -> list[dict]:
 
 
 FETCHERS = {
+    "arxiv_rss": fetch_arxiv_rss,
     "arxiv": fetch_arxiv,
     "biorxiv": fetch_biorxiv,
     "openalex": fetch_openalex,
@@ -252,7 +300,8 @@ FETCHERS = {
 def fetch_all(cfg: dict, cutoff: dt.date) -> tuple[list[dict], dict]:
     papers, status = [], {}
     for name, fn in FETCHERS.items():
-        if not cfg["sources"].get(name, {}).get("enabled", False):
+        src = "arxiv" if name == "arxiv_rss" else name
+        if not cfg["sources"].get(src, {}).get("enabled", False):
             continue
         try:
             got = fn(cfg, cutoff)
