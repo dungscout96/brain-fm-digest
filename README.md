@@ -9,7 +9,7 @@ A daily, ranked and critically screened digest of new papers on **brain / neural
 
 | Step | How |
 |---|---|
-| Fetch | neurips.cc accepted-papers list (NeurIPS 2026 backlog, all dates), arXiv RSS (latest announcement) + arXiv API, bioRxiv/medRxiv API, OpenAlex (published journals/conferences) |
+| Fetch | accepted-papers lists from NeurIPS / ICLR / ICML / CVPR sites (all dates; each backlog appears once), arXiv RSS (latest announcement) + arXiv API, bioRxiv/medRxiv API, OpenAlex (published journals/conferences) |
 | Prefilter | keyword match (modality AND method terms) — no model |
 | Dedup + memory | title-normalised merge across sources; `state/seen.json` so nothing repeats |
 | Screen | cheap model (Haiku) on abstracts → relevant? theme, modality |
