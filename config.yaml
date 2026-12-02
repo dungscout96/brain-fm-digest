@@ -81,14 +81,13 @@ sources:
       - brain decoding large-scale pretraining
       - brain-computer interface foundation model
       - neural signal representation learning
-  neurips_site:        # neurips.cc accepted-papers list; no date filter (anything not yet seen is new)
-    enabled: true
-    years: [2026]
-  openreview:          # accepted papers; no date filter (anything not yet seen is new)
-    enabled: true
-    venue_ids:
-      - NeurIPS.cc/2026/Conference
-      # add workshop venue ids here, e.g. NeurIPS.cc/2026/Workshop/<Name>
+  conference_sites:    # accepted-papers lists; no date filter (a conference's relevant backlog appears once)
+    enabled: true      # lists not yet published (404) are skipped, so future years can be listed in advance
+    conferences:
+      - {name: NeurIPS, host: neurips.cc,       slug: neurips, years: [2026, 2027]}
+      - {name: ICLR,    host: iclr.cc,          slug: iclr,    years: [2026, 2027]}
+      - {name: ICML,    host: icml.cc,          slug: icml,    years: [2026, 2027]}
+      - {name: CVPR,    host: cvpr.thecvf.com,  slug: cvpr,    years: [2026, 2027]}
 
 # Venue tiers — case-insensitive regexes matched against venue / journal-ref / acceptance comment.
 # Workshops are always T3. Text like "under review" / "submitted to" never counts as acceptance.

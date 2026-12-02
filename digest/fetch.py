@@ -1,4 +1,4 @@
-"""Fetch candidate papers from arXiv, bioRxiv/medRxiv, OpenAlex and OpenReview.
+"""Fetch candidate papers from arXiv, bioRxiv/medRxiv, OpenAlex and conference accepted-papers lists.
 
 Every fetcher returns a list of dicts with a common schema (see `paper()`),
 and never raises: a failing source is logged and skipped.
@@ -245,87 +245,62 @@ def openalex_lookup_arxiv(arxiv_id: str, mailto: str = "") -> dict | None:
         return None
 
 
-# ---------------------------------------------------------------- OpenReview
-def _openreview_headers() -> dict:
-    """Log in if OPENREVIEW_USERNAME / OPENREVIEW_PASSWORD are set (anonymous access is often refused)."""
-    import os
-    user, pw = os.environ.get("OPENREVIEW_USERNAME"), os.environ.get("OPENREVIEW_PASSWORD")
-    if not (user and pw):
-        return {}
-    r = requests.post("https://api2.openreview.net/login", json={"id": user, "password": pw}, headers=UA, timeout=60)
-    r.raise_for_status()
-    return {"Authorization": f"Bearer {r.json()['token']}"}
-
-
-def fetch_openreview(cfg: dict, cutoff: dt.date) -> list[dict]:
+# ---------------------------------------------------------------- conference accepted-papers lists
+def fetch_conference_sites(cfg: dict, cutoff: dt.date) -> list[dict]:
+    """Accepted papers from conference virtual sites (neurips.cc, iclr.cc, icml.cc, cvpr.thecvf.com share one
+    platform and publish /static/virtual/data/<slug>-<year>-orals-posters.json). No date filter: the seen-state
+    handles repeats, so a conference's whole relevant backlog appears once, when its list is first published.
+    A list that isn't published yet (404) is skipped quietly."""
     out = []
-    auth = _openreview_headers()
-    for vid in cfg["sources"]["openreview"].get("venue_ids", []):
-        offset = 0
-        while True:
-            r = _get("https://api2.openreview.net/notes",
-                     params={"content.venueid": vid, "limit": 1000, "offset": offset}, extra_headers=auth)
-            notes = r.json().get("notes", [])
-            for n in notes:
-                ct = n.get("content", {})
-                v = lambda k: (ct.get(k) or {}).get("value", "") if isinstance(ct.get(k), dict) else ct.get(k, "")  # noqa: E731
-                fid = n.get("forum") or n["id"]
-                out.append(paper(
-                    id=f"openreview:{fid}", source="OpenReview",
-                    title=v("title"), abstract=v("abstract"),
-                    authors=v("authors") or [], published=dt.date.fromtimestamp((n.get("pdate") or n.get("cdate", 0)) / 1000).isoformat(),
-                    venue=v("venue") or vid, venue_text=v("venue") or vid,
-                    url_abs=f"https://openreview.net/forum?id={fid}",
-                    url_pdf=f"https://openreview.net/pdf?id={fid}",
-                    url_notebook=f"https://openreview.net/forum?id={fid}",
-                    fulltext_url=f"https://openreview.net/pdf?id={fid}",
-                ))
-            if len(notes) < 1000:
-                break
-            offset += 1000
-            time.sleep(1)
-    log.info("OpenReview: %d candidates (pre-keyword filter)", len(out))
+    for conf in cfg["sources"]["conference_sites"]["conferences"]:
+        for year in conf["years"]:
+            url = f"https://{conf['host']}/static/virtual/data/{conf['slug']}-{year}-orals-posters.json"
+            try:
+                r = requests.get(url, headers=UA, timeout=90)
+            except Exception as e:  # noqa: BLE001
+                log.warning("%s %s: %s", conf["name"], year, e)
+                continue
+            if r.status_code == 404:
+                log.info("%s %s: list not published yet", conf["name"], year)
+                continue
+            r.raise_for_status()
+            js = r.json()
+            items = js.get("results", js) if isinstance(js, dict) else js
+            n0 = len(out)
+            for it in items:
+                out.append(_conf_item(it, conf, year))
+            log.info("%s %s: %d accepted papers (pre-keyword filter)", conf["name"], year, len(out) - n0)
     return out
 
 
-# ---------------------------------------------------------------- NeurIPS accepted-papers list
-def fetch_neurips_site(cfg: dict, cutoff: dt.date) -> list[dict]:
-    """Accepted papers from neurips.cc's virtual-site data file (no date filter; seen-state handles repeats)."""
-    out = []
-    for year in cfg["sources"]["neurips_site"].get("years", []):
-        r = _get(f"https://neurips.cc/static/virtual/data/neurips-{year}-orals-posters.json")
-        js = r.json()
-        items = js.get("results", js) if isinstance(js, dict) else js
-        for it in items:
-            title = it.get("name") or it.get("title") or ""
-            authors, affs = [], []
-            for a in it.get("authors") or []:
-                if isinstance(a, dict):
-                    authors.append(a.get("fullname") or a.get("name") or "")
-                    if a.get("institution"):
-                        affs.append(a["institution"])
-                else:
-                    authors.append(str(a))
-            kind = it.get("eventtype") or it.get("type") or "Poster"
-            site = it.get("virtualsite_url") or ""
-            if site.startswith("/"):
-                site = "https://neurips.cc" + site
-            purl = it.get("paper_url") or site
-            fid = re.search(r"id=([\w-]+)", purl or "")
-            out.append(paper(
-                id=f"openreview:{fid.group(1)}" if fid else f"neurips{year}:{it.get('id', title[:40])}",
-                source="neurips.cc", title=title, abstract=it.get("abstract") or "",
-                authors=authors, affiliations=sorted(set(affs)),
-                published=f"{year}-12-01", venue=f"NeurIPS {year} ({kind})", venue_text=f"NeurIPS {year} {kind}",
-                url_abs=site or purl, url_pdf=f"https://openreview.net/pdf?id={fid.group(1)}" if fid else "",
-                url_notebook=site or purl, fulltext_url="",
-            ))
-    log.info("neurips.cc: %d accepted papers (pre-keyword filter)", len(out))
-    return out
+def _conf_item(it: dict, conf: dict, year: int) -> dict:
+    title = it.get("name") or it.get("title") or ""
+    authors, affs = [], []
+    for a in it.get("authors") or []:
+        if isinstance(a, dict):
+            authors.append(a.get("fullname") or a.get("name") or "")
+            if a.get("institution"):
+                affs.append(a["institution"])
+        else:
+            authors.append(str(a))
+    kind = it.get("eventtype") or it.get("type") or "Poster"
+    site = it.get("virtualsite_url") or ""
+    if site.startswith("/"):
+        site = f"https://{conf['host']}{site}"
+    purl = it.get("paper_url") or site
+    fid = re.search(r"openreview\.net/(?:forum|pdf)\?id=([\w-]+)", purl or "")
+    return paper(
+        id=f"openreview:{fid.group(1)}" if fid else f"{conf['slug']}{year}:{it.get('id', title[:40])}",
+        source=conf["host"], title=title, abstract=it.get("abstract") or "",
+        authors=authors, affiliations=sorted(set(affs)),
+        published=f"{year}-01-01", venue=f"{conf['name']} {year} ({kind})", venue_text=f"{conf['name']} {year} {kind}",
+        url_abs=site or purl, url_pdf=f"https://openreview.net/pdf?id={fid.group(1)}" if fid else "",
+        url_notebook=site or purl, fulltext_url="",
+    )
 
 
 def openalex_find_arxiv_by_title(title: str, mailto: str = "") -> str | None:
-    """Find an arXiv id for a paper known only by title (e.g. from the NeurIPS list)."""
+    """Find an arXiv id for a paper known only by title (e.g. from a conference list)."""
     try:
         params = {"filter": f"title.search:{re.sub(r'[^\w\s-]', ' ', title)[:200]}", "per-page": 10}
         if mailto:
@@ -350,12 +325,11 @@ def openalex_find_arxiv_by_title(title: str, mailto: str = "") -> str | None:
 
 
 FETCHERS = {
-    "neurips_site": fetch_neurips_site,
+    "conference_sites": fetch_conference_sites,
     "arxiv_rss": fetch_arxiv_rss,
     "arxiv": fetch_arxiv,
     "biorxiv": fetch_biorxiv,
     "openalex": fetch_openalex,
-    "openreview": fetch_openreview,
 }
 
 
