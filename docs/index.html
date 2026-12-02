@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain FM Paper Digest</title>
+<style>
+  :root {
+    --bg: #fafaf8; --fg: #1d1d1b; --muted: #6b6b66; --line: #e4e3dd; --card: #fff;
+    --accent: #2d5bd7; --must: #0f7b4b; --skim: #8a6d00; --skip: #9a3a3a; --unrev: #6b6b66;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161615; --fg: #ecebe6; --muted: #9b9a94; --line: #2c2c2a; --card: #1e1e1c;
+            --accent: #7da2ff; --must: #4cc38a; --skim: #e0b73f; --skip: #e07a7a; --unrev: #9b9a94; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 20px 120px; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: 16px; margin: 32px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
+       display: flex; justify-content: space-between; align-items: baseline; }
+  select, button { font: inherit; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px;
+                   background: var(--card); color: var(--fg); cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.link { border: none; background: none; color: var(--accent); padding: 0; font-size: 13px; }
+  .stats { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+  .note { color: var(--muted); font-size: 13px; }
+  .shortlist { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-top: 20px; }
+  .shortlist ol { margin: 6px 0 0; padding-left: 20px; }
+  .shortlist a { color: var(--fg); }
+  .paper { display: grid; grid-template-columns: 22px 1fr; gap: 10px; background: var(--card);
+           border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 8px 0; }
+  .paper.selected { border-color: var(--accent); }
+  .paper input { margin-top: 4px; width: 16px; height: 16px; }
+  .title { font-weight: 600; }
+  .title a { color: var(--fg); text-decoration: none; }
+  .title a:hover { text-decoration: underline; }
+  .num { color: var(--muted); font-weight: 500; margin-right: 4px; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .chip { font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+  .chip.T1 { border-color: var(--accent); color: var(--accent); }
+  .chip.big { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .chip.MUST-READ { color: var(--must); border-color: var(--must); font-weight: 600; }
+  .chip.SKIM { color: var(--skim); border-color: var(--skim); }
+  .chip.SKIP { color: var(--skip); border-color: var(--skip); }
+  .chip.UNREVIEWED { color: var(--unrev); }
+  .line { font-size: 14px; margin: 2px 0; }
+  .line b { font-weight: 600; }
+  .links { font-size: 13px; margin-top: 4px; }
+  .links a { color: var(--accent); margin-right: 12px; }
+  details summary { cursor: pointer; color: var(--muted); margin-top: 24px; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line);
+         padding: 10px 20px; display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  textarea { width: 100%; max-width: 980px; height: 110px; font: 12px/1.4 ui-monospace, Menlo, monospace;
+             background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; display: none; }
+  .empty { margin-top: 40px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Brain FM Paper Digest</h1>
+    <div><label class="note" for="date">Digest&nbsp;</label><select id="date"></select></div>
+  </header>
+  <p class="stats" id="stats"></p>
+  <p class="note" id="sources"></p>
+  <div id="content"></div>
+</main>
+<div class="bar">
+  <span id="count">0 selected</span>
+  <button id="selMust">Select must-reads</button>
+  <button id="selNone">Clear</button>
+  <button class="primary" id="copy">Copy NotebookLM links</button>
+  <textarea id="out" readonly></textarea>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let current = null;
+const selected = new Set();
+
+function store(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+function load(key) { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (e) { return null; } }
+
+async function init() {
+  let index = [];
+  try { index = await (await fetch("data/index.json", {cache: "no-store"})).json(); } catch (e) {}
+  if (!index.length) { $("#content").innerHTML = '<p class="empty">No digests yet — the first run will appear here.</p>'; return; }
+  $("#date").innerHTML = index.map(e => `<option value="${e.date}">${e.date} · ${e.relevant} papers · ${e.must_read} must-read</option>`).join("");
+  const hash = location.hash.slice(1);
+  if (index.some(e => e.date === hash)) $("#date").value = hash;
+  $("#date").onchange = () => { location.hash = $("#date").value; show($("#date").value); };
+  show($("#date").value);
+}
+
+async function show(date) {
+  current = await (await fetch(`data/${date}.json`, {cache: "no-store"})).json();
+  selected.clear();
+  (load("sel-" + date) || []).forEach(id => selected.add(id));
+  render();
+}
+
+function paperHTML(p, n) {
+  const chips = [
+    p.bigtech?.length ? `<span class="chip big">★ ${esc(p.bigtech.join(", "))}</span>` : "",
+    `<span class="chip ${esc(p.tier)}">${esc(p.tier)}${p.venue ? " · " + esc(p.venue) : ""}</span>`,
+    p.neurips26 ? `<span class="chip T1">NeurIPS '26</span>` : "",
+    p.modality ? `<span class="chip">${esc(p.modality)}</span>` : "",
+    p.novelty ? `<span class="chip">N${p.novelty} / R${p.rigor}</span>` : "",
+    `<span class="chip ${esc(p.verdict)}">${esc(p.verdict)}</span>`,
+    p.read_level === "abstract only" ? `<span class="chip">abstract only</span>` : "",
+  ].join("");
+  const authors = (p.authors || []);
+  const authorStr = authors.length > 3 ? `${esc(authors[0])} et al.` : esc(authors.join(", "));
+  const aff = (p.affiliations || []).slice(0, 3).map(esc).join("; ");
+  const links = [
+    p.url_abs ? `<a href="${esc(p.url_abs)}" target="_blank" rel="noopener">paper</a>` : "",
+    p.url_pdf ? `<a href="${esc(p.url_pdf)}" target="_blank" rel="noopener">pdf</a>` : "",
+    p.code_url ? `<a href="${esc(p.code_url)}" target="_blank" rel="noopener">code</a>` : "",
+  ].join("");
+  return `<div class="paper ${selected.has(p.id) ? "selected" : ""}" id="p-${n}">
+    <input type="checkbox" data-id="${esc(p.id)}" ${selected.has(p.id) ? "checked" : ""} aria-label="select paper ${n}">
+    <div>
+      <div class="title"><span class="num">[${n}]</span><a href="${esc(p.url_abs)}" target="_blank" rel="noopener">${esc(p.title)}</a></div>
+      <div class="meta">${authorStr}${aff ? " · " + aff : ""} · ${esc(p.published)}${p.secondary_theme ? " · also: " + esc(p.secondary_theme) : ""}</div>
+      <div class="chips">${chips}</div>
+      ${p.whats_new ? `<div class="line"><b>New:</b> ${esc(p.whats_new)}</div>` : ""}
+      ${p.strength || p.weakness ? `<div class="line"><b>+</b> ${esc(p.strength)} &nbsp; <b>−</b> ${esc(p.weakness)}</div>` : ""}
+      <div class="links">${links}</div>
+    </div>
+  </div>`;
+}
+
+function render() {
+  const d = current, c = d.counts;
+  $("#stats").textContent = `${c.relevant} relevant papers (${d.window.from} → ${d.window.to}) · ` +
+    Object.entries(c.by_tier).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(" · ") +
+    ` · ${c.must_read} must-read`;
+  $("#sources").textContent = "Sources: " + Object.entries(d.sources || {}).map(([k, v]) => `${k} ${v}`).join(" · ") +
+    " — scores are an automated screening, not peer review.";
+
+  const papers = d.papers;
+  if (!papers.length) { $("#content").innerHTML = '<p class="empty">No new relevant papers in this window.</p>'; updateBar(); return; }
+  const shown = papers.filter(p => p.verdict !== "SKIP");
+  const skipped = papers.filter(p => p.verdict === "SKIP");
+  // continuous numbering in display order: themes (in config order), then skipped
+  const order = [];
+  for (const t of d.themes) shown.filter(p => p.theme === t).forEach(p => order.push(p));
+  shown.filter(p => !d.themes.includes(p.theme)).forEach(p => order.push(p));
+  skipped.forEach(p => order.push(p));
+  const num = new Map(order.map((p, i) => [p.id, i + 1]));
+
+  let html = "";
+  const must = order.filter(p => p.verdict === "MUST-READ")
+    .sort((a, b) => (b.novelty + b.rigor) - (a.novelty + a.rigor));
+  if (must.length) {
+    html += `<div class="shortlist"><b>Worth your attention</b><ol>` +
+      must.map(p => `<li><a href="#p-${num.get(p.id)}">[${num.get(p.id)}] ${esc(p.title)}</a> <span class="note">— ${esc(p.strength || p.whats_new)}</span></li>`).join("") +
+      `</ol></div>`;
+  }
+  for (const t of [...d.themes, "__other"]) {
+    const group = t === "__other" ? shown.filter(p => !d.themes.includes(p.theme)) : shown.filter(p => p.theme === t);
+    if (!group.length) continue;
+    html += `<h2><span>${esc(t === "__other" ? "Other" : t)} <span class="note">(${group.length})</span></span>
+             <button class="link" data-theme="${esc(t)}">select all</button></h2>`;
+    html += group.map(p => paperHTML(p, num.get(p.id))).join("");
+  }
+  if (skipped.length) {
+    html += `<details><summary>Skipped (${skipped.length})</summary>` + skipped.map(p => paperHTML(p, num.get(p.id))).join("") + `</details>`;
+  }
+  $("#content").innerHTML = html;
+
+  document.querySelectorAll(".paper input").forEach(cb => cb.onchange = () => {
+    cb.checked ? selected.add(cb.dataset.id) : selected.delete(cb.dataset.id);
+    cb.closest(".paper").classList.toggle("selected", cb.checked);
+    persist();
+  });
+  document.querySelectorAll("button[data-theme]").forEach(b => b.onclick = () => {
+    const t = b.dataset.theme;
+    shown.filter(p => t === "__other" ? !d.themes.includes(p.theme) : p.theme === t).forEach(p => selected.add(p.id));
+    persist(); render();
+  });
+  updateBar();
+}
+
+function persist() { store("sel-" + current.date, [...selected]); updateBar(); }
+function updateBar() { $("#count").textContent = `${selected.size} selected`; }
+
+$("#selMust").onclick = () => { current.papers.filter(p => p.verdict === "MUST-READ").forEach(p => selected.add(p.id)); persist(); render(); };
+$("#selNone").onclick = () => { selected.clear(); persist(); render(); };
+$("#copy").onclick = async () => {
+  const urls = [...new Set(current.papers.filter(p => selected.has(p.id)).map(p => p.url_notebook || p.url_abs).filter(Boolean))];
+  const text = urls.join("\n");
+  const out = $("#out");
+  try { await navigator.clipboard.writeText(text); $("#copy").textContent = `Copied ${urls.length} links`; }
+  catch (e) { out.style.display = "block"; out.value = text; out.select(); $("#copy").textContent = "Copy from box below"; }
+  setTimeout(() => $("#copy").textContent = "Copy NotebookLM links", 2500);
+};
+init();
+</script>
+</body>
+</html>

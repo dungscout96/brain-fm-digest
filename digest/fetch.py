@@ -1,0 +1,264 @@
+"""Fetch candidate papers from arXiv, bioRxiv/medRxiv, OpenAlex and OpenReview.
+
+Every fetcher returns a list of dicts with a common schema (see `paper()`),
+and never raises: a failing source is logged and skipped.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import logging
+import re
+import time
+import xml.etree.ElementTree as ET
+
+import requests
+
+log = logging.getLogger(__name__)
+UA = {"User-Agent": "brain-fm-digest/0.1 (+https://github.com/dungscout96/brain-fm-digest)"}
+
+
+def paper(**kw) -> dict:
+    base = dict(
+        id="", source="", title="", abstract="", authors=[], affiliations=[],
+        published="", venue="", venue_text="", url_abs="", url_pdf="",
+        url_notebook="", code_url="", fulltext_url="",
+    )
+    base.update(kw)
+    base["title"] = re.sub(r"\s+", " ", base["title"]).strip()
+    base["abstract"] = re.sub(r"\s+", " ", base["abstract"] or "").strip()
+    return base
+
+
+def _get(url, params=None, timeout=60, tries=3):
+    for i in range(tries):
+        try:
+            r = requests.get(url, params=params, headers=UA, timeout=timeout)
+            if r.status_code == 429 or r.status_code >= 500:
+                raise requests.HTTPError(f"{r.status_code}")
+            r.raise_for_status()
+            return r
+        except Exception as e:  # noqa: BLE001
+            if i == tries - 1:
+                raise
+            log.warning("retry %s (%s)", url, e)
+            time.sleep(5 * (i + 1))
+
+
+# ---------------------------------------------------------------- arXiv
+ATOM = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
+
+
+def _or(field, terms):
+    parts = []
+    for t in terms:
+        t = t.strip()
+        parts.append(f'{field}:"{t}"' if " " in t or "-" in t else f"{field}:{t}")
+    return "(" + " OR ".join(parts) + ")"
+
+
+def fetch_arxiv(cfg: dict, cutoff: dt.date) -> list[dict]:
+    c = cfg["sources"]["arxiv"]
+    q = (
+        _or("cat", c["categories"])
+        + " AND "
+        + _or("abs", cfg["keywords"]["modality"])
+        + " AND "
+        + _or("abs", cfg["keywords"]["method"])
+    )
+    out, start, page = [], 0, 100
+    while start < c.get("max_results", 400):
+        r = _get(
+            "http://export.arxiv.org/api/query",
+            params=dict(search_query=q, start=start, max_results=page,
+                        sortBy="submittedDate", sortOrder="descending"),
+        )
+        root = ET.fromstring(r.content)
+        entries = root.findall("a:entry", ATOM)
+        if not entries:
+            break
+        stop = False
+        for e in entries:
+            published = e.findtext("a:published", "", ATOM)[:10]
+            if published and dt.date.fromisoformat(published) < cutoff:
+                stop = True
+                continue
+            aid = e.findtext("a:id", "", ATOM).rsplit("/abs/", 1)[-1]
+            aid_nov = re.sub(r"v\d+$", "", aid)
+            comment = e.findtext("arxiv:comment", "", ATOM) or ""
+            jref = e.findtext("arxiv:journal_ref", "", ATOM) or ""
+            affs = [x.text for x in e.findall("a:author/arxiv:affiliation", ATOM) if x.text]
+            out.append(paper(
+                id=f"arxiv:{aid_nov}", source="arXiv",
+                title=e.findtext("a:title", "", ATOM),
+                abstract=e.findtext("a:summary", "", ATOM),
+                authors=[a.findtext("a:name", "", ATOM) for a in e.findall("a:author", ATOM)],
+                affiliations=affs, published=published,
+                venue=jref, venue_text=" | ".join(x for x in (jref, comment) if x),
+                url_abs=f"https://arxiv.org/abs/{aid_nov}",
+                url_pdf=f"https://arxiv.org/pdf/{aid_nov}",
+                url_notebook=f"https://arxiv.org/abs/{aid_nov}",
+                fulltext_url=f"https://arxiv.org/html/{aid}",
+                arxiv_id=aid_nov,
+            ))
+        if stop or len(entries) < page:
+            break
+        start += page
+        time.sleep(3)  # arXiv API etiquette
+    log.info("arXiv: %d candidates", len(out))
+    return out
+
+
+# ---------------------------------------------------------------- bioRxiv / medRxiv
+def fetch_biorxiv(cfg: dict, cutoff: dt.date) -> list[dict]:
+    c = cfg["sources"]["biorxiv"]
+    cats = {x.lower() for x in c["categories"]}
+    today = dt.date.today()
+    out = []
+    for server in c["servers"]:
+        cursor = 0
+        while True:
+            r = _get(f"https://api.biorxiv.org/details/{server}/{cutoff}/{today}/{cursor}")
+            js = r.json()
+            coll = js.get("collection", [])
+            for p in coll:
+                if p.get("category", "").lower() not in cats:
+                    continue
+                doi = p["doi"]
+                ver = p.get("version", "1")
+                out.append(paper(
+                    id=f"doi:{doi.lower()}", source=server,
+                    title=p.get("title", ""), abstract=p.get("abstract", ""),
+                    authors=[a.strip() for a in p.get("authors", "").split(";") if a.strip()],
+                    affiliations=[p.get("author_corresponding_institution", "")],
+                    published=p.get("date", ""),
+                    venue="" if p.get("published", "NA") == "NA" else f"published: {p['published']}",
+                    url_abs=f"https://www.{server}.org/content/{doi}v{ver}",
+                    url_pdf=f"https://www.{server}.org/content/{doi}v{ver}.full.pdf",
+                    url_notebook=f"https://www.{server}.org/content/{doi}v{ver}",
+                    fulltext_url=f"https://www.{server}.org/content/{doi}v{ver}.full",
+                ))
+            msg = (js.get("messages") or [{}])[0]
+            total = int(msg.get("total", 0) or 0)
+            cursor += int(msg.get("count", 0) or 0)
+            if not coll or cursor >= total:
+                break
+            time.sleep(1)
+    log.info("bioRxiv/medRxiv: %d candidates (pre-keyword filter)", len(out))
+    return out
+
+
+# ---------------------------------------------------------------- OpenAlex
+def _inv_abstract(inv: dict | None) -> str:
+    if not inv:
+        return ""
+    pos = {}
+    for word, idxs in inv.items():
+        for i in idxs:
+            pos[i] = word
+    return " ".join(pos[i] for i in sorted(pos))
+
+
+def openalex_work_to_paper(w: dict) -> dict:
+    loc = w.get("primary_location") or {}
+    src = (loc.get("source") or {}).get("display_name") or ""
+    doi = (w.get("doi") or "").replace("https://doi.org/", "").lower()
+    affs = sorted({
+        inst.get("display_name", "")
+        for a in w.get("authorships", []) for inst in a.get("institutions", [])
+        if inst.get("display_name")
+    })
+    oa = (w.get("best_oa_location") or {}).get("pdf_url") or ""
+    landing = loc.get("landing_page_url") or (f"https://doi.org/{doi}" if doi else w.get("id", ""))
+    arx = re.search(r"arxiv\.(\d{4}\.\d{4,5})", doi)
+    return paper(
+        id=f"arxiv:{arx.group(1)}" if arx else (f"doi:{doi}" if doi else f"openalex:{w['id'].rsplit('/', 1)[-1]}"),
+        source="OpenAlex",
+        title=w.get("title") or w.get("display_name") or "",
+        abstract=_inv_abstract(w.get("abstract_inverted_index")),
+        authors=[(a.get("author") or {}).get("display_name", "") for a in w.get("authorships", [])],
+        affiliations=affs, published=w.get("publication_date", ""),
+        venue="" if src.lower() in ("arxiv", "arxiv (cornell university)", "biorxiv", "medrxiv") else src,
+        venue_text=src,
+        url_abs=landing, url_pdf=oa, url_notebook=f"https://arxiv.org/abs/{arx.group(1)}" if arx else landing,
+        fulltext_url=oa or landing,
+    )
+
+
+def fetch_openalex(cfg: dict, cutoff: dt.date) -> list[dict]:
+    c = cfg["sources"]["openalex"]
+    base = {"per-page": 100, "filter": f"from_publication_date:{cutoff},type:article|preprint"}
+    if c.get("mailto"):
+        base["mailto"] = c["mailto"]
+    out = {}
+    for q in c["queries"]:
+        r = _get("https://api.openalex.org/works", params={**base, "search": q})
+        for w in r.json().get("results", []):
+            p = openalex_work_to_paper(w)
+            out[p["id"]] = p
+        time.sleep(0.5)
+    log.info("OpenAlex: %d candidates", len(out))
+    return list(out.values())
+
+
+def openalex_lookup_arxiv(arxiv_id: str, mailto: str = "") -> dict | None:
+    """Affiliations/venue for an arXiv paper via its DataCite DOI."""
+    try:
+        params = {"mailto": mailto} if mailto else None
+        r = _get(f"https://api.openalex.org/works/doi:10.48550/arXiv.{arxiv_id}", params=params, tries=1)
+        return openalex_work_to_paper(r.json())
+    except Exception:  # noqa: BLE001
+        return None
+
+
+# ---------------------------------------------------------------- OpenReview
+def fetch_openreview(cfg: dict, cutoff: dt.date) -> list[dict]:
+    out = []
+    for vid in cfg["sources"]["openreview"].get("venue_ids", []):
+        offset = 0
+        while True:
+            r = _get("https://api2.openreview.net/notes",
+                     params={"content.venueid": vid, "limit": 1000, "offset": offset})
+            notes = r.json().get("notes", [])
+            for n in notes:
+                ct = n.get("content", {})
+                v = lambda k: (ct.get(k) or {}).get("value", "") if isinstance(ct.get(k), dict) else ct.get(k, "")  # noqa: E731
+                fid = n.get("forum") or n["id"]
+                out.append(paper(
+                    id=f"openreview:{fid}", source="OpenReview",
+                    title=v("title"), abstract=v("abstract"),
+                    authors=v("authors") or [], published=dt.date.fromtimestamp((n.get("pdate") or n.get("cdate", 0)) / 1000).isoformat(),
+                    venue=v("venue") or vid, venue_text=v("venue") or vid,
+                    url_abs=f"https://openreview.net/forum?id={fid}",
+                    url_pdf=f"https://openreview.net/pdf?id={fid}",
+                    url_notebook=f"https://openreview.net/forum?id={fid}",
+                    fulltext_url=f"https://openreview.net/pdf?id={fid}",
+                ))
+            if len(notes) < 1000:
+                break
+            offset += 1000
+            time.sleep(1)
+    log.info("OpenReview: %d candidates (pre-keyword filter)", len(out))
+    return out
+
+
+FETCHERS = {
+    "arxiv": fetch_arxiv,
+    "biorxiv": fetch_biorxiv,
+    "openalex": fetch_openalex,
+    "openreview": fetch_openreview,
+}
+
+
+def fetch_all(cfg: dict, cutoff: dt.date) -> tuple[list[dict], dict]:
+    papers, status = [], {}
+    for name, fn in FETCHERS.items():
+        if not cfg["sources"].get(name, {}).get("enabled", False):
+            continue
+        try:
+            got = fn(cfg, cutoff)
+            papers += got
+            status[name] = f"ok ({len(got)})"
+        except Exception as e:  # noqa: BLE001
+            log.exception("source %s failed", name)
+            status[name] = f"failed: {e}"
+    return papers, status

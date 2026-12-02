@@ -1,0 +1,143 @@
+# Brain FM Paper Digest — configuration
+# Edit freely; the pipeline reads this on every run.
+
+lookback_days: 3            # scheduled runs; manual runs can override
+
+models:
+  screen: claude-haiku-5-5    # cheap relevance + theme pass on abstracts
+  assess: claude-sonnet-5-5   # full-text novelty/rigor pass on relevant papers
+max_assess_per_run: 30        # cost cap for the full-text pass (highest-ranked first)
+max_fulltext_chars: 80000
+
+# Cheap keyword prefilter (title + abstract). A paper must match >=1 modality AND >=1 method term.
+keywords:
+  modality:
+    - EEG
+    - MEG
+    - magnetoencephalograph
+    - electroencephalograph
+    - fMRI
+    - functional MRI
+    - ECoG
+    - iEEG
+    - intracranial
+    - stereo-EEG
+    - SEEG
+    - fNIRS
+    - neural recording
+    - neural data
+    - neural activity
+    - neural population
+    - spiking
+    - brain signal
+    - brain activity
+    - brain data
+    - neuroimaging
+    - BCI
+    - brain-computer interface
+    - brain decoding
+    - neural decoding
+    - polysomnograph
+  method:
+    - foundation model
+    - pretrain
+    - pre-train
+    - self-supervised
+    - large-scale
+    - masked
+    - contrastive
+    - JEPA
+    - generalist
+    - universal
+    - scaling
+    - large language model
+    - LLM
+    - alignment
+    - representation learning
+    - benchmark
+    - dataset
+    - transfer learning
+    - zero-shot
+    - few-shot
+
+sources:
+  arxiv:
+    enabled: true
+    categories: [cs.LG, cs.AI, q-bio.NC, eess.SP, cs.CV, cs.CL, cs.HC, eess.IV, stat.ML, cs.NE]
+    max_results: 400
+  biorxiv:
+    enabled: true
+    servers: [biorxiv, medrxiv]
+    categories: [neuroscience, bioinformatics, bioengineering, neurology, "health informatics"]
+  openalex:            # published journal/conference papers with venue + affiliations
+    enabled: true
+    mailto: ""         # optional: your email for OpenAlex's polite pool (repo is public, so leave blank or use a secret)
+    queries:
+      - EEG foundation model
+      - EEG self-supervised pretraining
+      - fMRI foundation model
+      - MEG foundation model
+      - intracranial neural foundation model
+      - brain decoding large-scale pretraining
+      - brain-computer interface foundation model
+      - neural signal representation learning
+  openreview:          # accepted papers; no date filter (anything not yet seen is new)
+    enabled: true
+    venue_ids:
+      - NeurIPS.cc/2026/Conference
+      # add workshop venue ids here, e.g. NeurIPS.cc/2026/Workshop/<Name>
+
+# Venue tiers — case-insensitive regexes matched against venue / journal-ref / acceptance comment.
+# Workshops are always T3. Text like "under review" / "submitted to" never counts as acceptance.
+tiers:
+  T1:
+    - '\bNeurIPS\b|\bNIPS\b|Neural Information Processing Systems'
+    - '\bICML\b|International Conference on Machine Learning'
+    - '\bICLR\b|International Conference on Learning Representations'
+    - '\bCVPR\b|\bICCV\b|\bECCV\b'
+    - '\bACL\b|\bEMNLP\b|\bNAACL\b'
+    - '^Nature$|^Science$|^Cell$|^Neuron$'
+    - 'Nature (Neuroscience|Methods|Biomedical Engineering|Machine Intelligence|Human Behaviou?r|Communications)'
+    - 'Proceedings of the National Academy of Sciences|\bPNAS\b'
+    - 'Science Advances'
+  T2:
+    - '\bTMLR\b|Transactions on Machine Learning Research'
+    - '\bJMLR\b|Journal of Machine Learning Research'
+    - '\bAAAI\b|\bIJCAI\b|\bKDD\b|\bAISTATS\b|\bUAI\b'
+    - '\bMICCAI\b|\bMIDL\b|\bCHIL\b|\bML4H\b|\bICASSP\b'
+    - 'NeuroImage|Imaging Neuroscience|eLife|Journal of Neural Engineering|PLOS Computational Biology'
+    - 'IEEE Transactions on (Neural Systems|Biomedical Engineering|Pattern Analysis|Medical Imaging)|\bTNSRE\b|\bTBME\b|\bTPAMI\b'
+    - 'IEEE Journal of Biomedical and Health Informatics|\bJBHI\b|Medical Image Analysis|^Patterns$'
+    - 'Communications Biology|Scientific Data|Cell Reports|Journal of Neuroscience'
+  T3:
+    - 'workshop'
+    - '\bEMBC\b|\bNER\b|\bBIBM\b|\bISBI\b|\bICONIP\b|\bSMC\b|\bBHI\b|\bIJCNN\b'
+    - 'Scientific Reports|Frontiers in|Sensors|IEEE Access|Brain Sciences|Bioengineering'
+
+# Big-tech boost: any matching affiliation -> ranked as T1. Regexes matched against institution names.
+bigtech:
+  Meta: '\bMeta\b(?![- ](learning|analysis|data))|Facebook|FAIR at Meta|Reality Labs'
+  Google/DeepMind: '\bGoogle\b|DeepMind'
+  Microsoft: '\bMicrosoft\b'
+  Apple: '^Apple\b|\bApple (Inc|Machine Learning)'
+  NVIDIA: '\bNVIDIA\b'
+  OpenAI: '\bOpenAI\b'
+  Anthropic: '\bAnthropic\b'
+  Amazon: '\bAmazon\b|\bAWS\b'
+
+themes:
+  - Pretraining methods
+  - Architectures & tokenization
+  - Scaling & efficiency
+  - Multimodal alignment
+  - Generalization & adaptation
+  - Benchmarks & evaluation
+  - Datasets
+  - Interpretability & NeuroAI
+  - Downstream applications
+  - Other
+
+verdict:
+  must_read_min_score: 8      # novelty + rigor
+  bigtech_must_read_min_rigor: 3
+  skip_max_score: 4           # novelty + rigor <= this -> SKIP
