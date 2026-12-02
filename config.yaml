@@ -6,6 +6,12 @@ lookback_days: 3            # scheduled runs; manual runs can override
 models:
   screen: claude-haiku-5-5    # cheap relevance + theme pass on abstracts
   assess: claude-sonnet-5-5   # full-text novelty/rigor pass on relevant papers
+# Who the briefing is written for — the summary explains "why read this" relative to this.
+reader_profile: >
+  EEG / neuro-AI researcher building EEG foundation models: JEPA-style self-supervised pretraining,
+  cross-modal alignment (EEG with fMRI, language, vision), large public EEG datasets (e.g. HBN-EEG) and
+  rigorous benchmarking/evaluation of brain foundation models; also interested in BCI and clinical applications.
+
 max_assess_per_run: 30        # cost cap for the full-text pass (highest-ranked first)
 max_fulltext_chars: 80000
 

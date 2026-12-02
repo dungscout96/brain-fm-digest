@@ -27,6 +27,14 @@
   button.link { border: none; background: none; color: var(--accent); padding: 0; font-size: 13px; }
   .stats { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
   .note { color: var(--muted); font-size: 13px; }
+  .brief { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-top: 20px; }
+  .brief .headline { font-size: 16px; margin: 0 0 12px; }
+  .brief h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 16px 0 6px; }
+  .brief .hl { margin: 0 0 12px; padding-left: 12px; border-left: 3px solid var(--must); }
+  .brief .hl a { color: var(--fg); font-weight: 600; }
+  .brief .hl p { margin: 2px 0; font-size: 14px; }
+  .brief .trend { margin: 0 0 8px; font-size: 14px; }
+  .brief .refs a { color: var(--accent); margin-right: 6px; font-size: 13px; }
   .shortlist { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-top: 20px; }
   .shortlist ol { margin: 6px 0 0; padding-left: 20px; }
   .shortlist a { color: var(--fg); }
@@ -139,7 +147,7 @@ function render() {
   $("#stats").textContent = `${c.relevant} relevant papers (${d.window.from} → ${d.window.to}) · ` +
     Object.entries(c.by_tier).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join(" · ") +
     ` · ${c.must_read} must-read`;
-  $("#sources").textContent = "Sources: " + Object.entries(d.sources || {}).map(([k, v]) => `${k} ${v}`).join(" · ") +
+  $("#sources").textContent = "Sources: " + Object.entries(d.sources || {}).map(([k, v]) => `${k} ${String(v).replace(/ for url:.*/, "").slice(0, 60)}`).join(" · ") +
     " — scores are an automated screening, not peer review.";
 
   const papers = d.papers;
@@ -154,9 +162,31 @@ function render() {
   const num = new Map(order.map((p, i) => [p.id, i + 1]));
 
   let html = "";
+  const byId = new Map(papers.map(p => [p.id, p]));
+  const ref = (id) => num.has(id) ? `<a href="#p-${num.get(id)}">[${num.get(id)}]</a>` : "";
+  const s = d.summary;
+  if (s) {
+    html += `<div class="brief">`;
+    if (s.headline) html += `<p class="headline">${esc(s.headline)}</p>`;
+    if ((s.highlights || []).length) {
+      html += `<h3>Read these, and why</h3>` + s.highlights.filter(x => byId.has(x.id)).map(x => {
+        const p = byId.get(x.id);
+        return `<div class="hl"><a href="#p-${num.get(x.id)}">[${num.get(x.id)}] ${esc(p.title)}</a>
+          <span class="note"> · ${esc(p.rank_tier)}${p.bigtech?.length ? " ★" + esc(p.bigtech.join(", ")) : ""}${p.novelty ? ` · N${p.novelty}/R${p.rigor}` : ""}</span>
+          <p><b>What:</b> ${esc(x.what)}</p><p><b>Why for you:</b> ${esc(x.why)}</p>
+          ${x.caveat ? `<p class="note"><b>Caveat:</b> ${esc(x.caveat)}</p>` : ""}</div>`;
+      }).join("");
+    }
+    if ((s.trends || []).length) {
+      html += `<h3>Trends in this batch</h3>` + s.trends.map(t =>
+        `<p class="trend"><b>${esc(t.title)}.</b> ${esc(t.detail)} <span class="refs">${(t.paper_ids || []).map(ref).join("")}</span></p>`).join("");
+    }
+    if (s.skip_note) html += `<p class="note">${esc(s.skip_note)}</p>`;
+    html += `<p class="note"><button class="link" id="selHl">Select these highlights</button></p></div>`;
+  }
   const must = order.filter(p => p.verdict === "MUST-READ")
     .sort((a, b) => (b.novelty + b.rigor) - (a.novelty + a.rigor));
-  if (must.length) {
+  if (must.length && !s) {
     html += `<div class="shortlist"><b>Worth your attention</b><ol>` +
       must.map(p => `<li><a href="#p-${num.get(p.id)}">[${num.get(p.id)}] ${esc(p.title)}</a> <span class="note">— ${esc(p.strength || p.whats_new)}</span></li>`).join("") +
       `</ol></div>`;
@@ -183,6 +213,8 @@ function render() {
     shown.filter(p => t === "__other" ? !d.themes.includes(p.theme) : p.theme === t).forEach(p => selected.add(p.id));
     persist(); render();
   });
+  const selHl = $("#selHl");
+  if (selHl) selHl.onclick = () => { (s.highlights || []).forEach(x => selected.add(x.id)); persist(); render(); };
   updateBar();
 }
 

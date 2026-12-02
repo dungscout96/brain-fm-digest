@@ -9,6 +9,10 @@ on:
         description: "Days to look back (blank = config default)"
         required: false
         default: ""
+      resummarize_date:
+        description: "Only regenerate the briefing for this digest date (YYYY-MM-DD); skips fetching"
+        required: false
+        default: ""
       limit_assess:
         description: "Max papers for the full-text pass (blank = config default)"
         required: false
@@ -37,8 +41,10 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           LOOKBACK: ${{ inputs.lookback_days }}
           LIMIT_ASSESS: ${{ inputs.limit_assess }}
+          RESUMMARIZE: ${{ inputs.resummarize_date }}
         run: |
           args=()
+          if [[ "$RESUMMARIZE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then args+=(--resummarize "$RESUMMARIZE"); fi
           if [[ "$LOOKBACK" =~ ^[0-9]+$ ]]; then args+=(--lookback "$LOOKBACK"); fi
           if [[ "$LIMIT_ASSESS" =~ ^[0-9]+$ ]]; then args+=(--limit-assess "$LIMIT_ASSESS"); fi
           python -m digest.main "${args[@]}"

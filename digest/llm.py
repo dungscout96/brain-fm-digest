@@ -166,3 +166,45 @@ def _clip(x):
         return max(1, min(5, int(x)))
     except (TypeError, ValueError):
         return None
+
+
+# ---------------------------------------------------------------- report summary
+SUMMARY_SYSTEM = """You write the opening briefing of a research digest for one reader. Be concrete and opinionated,
+like a sharp colleague telling them what matters this week and why. No hype words, no filler."""
+
+SUMMARY_USER = """Reader: {profile}
+
+Below are this digest's screened papers (id, venue tier, scores, notes). Write the briefing.
+
+Return ONLY a JSON object:
+{{"headline": "2-3 sentences: the single most important takeaway(s) of this batch for this reader",
+  "trends": [{{"title": "<=8 words", "detail": "1-2 sentences on the pattern across papers", "paper_ids": ["<id>", ...]}}],
+  "highlights": [{{"id": "<id>", "what": "1 sentence: what the paper does and finds",
+                  "why": "1-2 sentences: why THIS reader should read it (connect to their work)",
+                  "caveat": "<=15 words: what to be skeptical about"}}],
+  "skip_note": "1 sentence on what was filtered out / common weaknesses, or empty"}}
+
+Rules: 2-4 trends; 3-6 highlights, ordered by importance to the reader (not only by score — a lower-scored paper
+that directly challenges or helps their work can rank high). Use only ids from the list. Don't invent results.
+
+Papers:
+{papers}"""
+
+
+def summarize(papers: list[dict], cfg: dict) -> dict | None:
+    pool = [p for p in papers if p.get("verdict") in ("MUST-READ", "SKIM", "UNREVIEWED")][:45]
+    if not pool:
+        return None
+    listing = "\n".join(
+        f"- id={p['id']} | {p['title']} | {p.get('rank_tier')}{' ★' + ','.join(p['bigtech']) if p.get('bigtech') else ''}"
+        f" | {p.get('venue') or 'preprint'} | theme={p.get('theme')} | N{p.get('novelty')}/R{p.get('rigor')} {p.get('verdict')}"
+        f" | new: {p.get('whats_new', '')} | +{p.get('strength', '')} | -{p.get('weakness', '')}"
+        for p in pool
+    )
+    out = _json(_ask(cfg["models"]["assess"], SUMMARY_SYSTEM,
+                     SUMMARY_USER.format(profile=cfg.get("reader_profile", "").strip(), papers=listing), 3000))
+    ids = {p["id"] for p in pool}
+    out["highlights"] = [h for h in out.get("highlights", []) if h.get("id") in ids]
+    for t in out.get("trends", []):
+        t["paper_ids"] = [i for i in t.get("paper_ids", []) if i in ids]
+    return out

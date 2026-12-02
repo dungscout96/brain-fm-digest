@@ -16,6 +16,7 @@ A daily, ranked and critically screened digest of new papers on **brain / neural
 | Enrich | OpenAlex affiliations + venue; venue tier (T1/T2/T3/P) and ★BigTech boost from `config.yaml` |
 | Assess | stronger model (Sonnet) reads full text (arXiv HTML → PDF → abstract) → novelty 1–5, rigor 1–5, strength, red flag |
 | Rank | ★BigTech/T1 → T2 → T3 → preprint, then novelty+rigor; verdict MUST-READ / SKIM / SKIP by the rules in config |
+| Briefing | one stronger-model call writes a headline, "read these, and why" highlights tied to `reader_profile`, and trends |
 | Report | `docs/data/<date>.json` rendered by `docs/index.html`: themes, numbered papers, checkboxes, **Copy NotebookLM links** |
 
 Everything tunable — keywords, sources, venue tiers, big-tech orgs, themes, verdict thresholds, models, cost cap —

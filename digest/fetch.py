@@ -345,5 +345,5 @@ def fetch_all(cfg: dict, cutoff: dt.date) -> tuple[list[dict], dict]:
             status[name] = f"ok ({len(got)})"
         except Exception as e:  # noqa: BLE001
             log.exception("source %s failed", name)
-            status[name] = f"failed: {e}"
+            status[name] = f"failed: {str(e).split(' for url:')[0][:80]}"
     return papers, status

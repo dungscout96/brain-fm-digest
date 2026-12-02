@@ -99,6 +99,11 @@ def run(lookback: int | None, dry_run: bool = False, limit_assess: int | None = 
         report["counts"]["relevant"] = len(report["papers"])
         report["counts"]["must_read"] = sum(p["verdict"] == "MUST-READ" for p in report["papers"])
         report["counts"]["by_tier"] = {t: sum(p["rank_tier"] == t for p in report["papers"]) for t in rank.TIER_ORDER}
+    if not dry_run:
+        try:
+            report["summary"] = llm.summarize(report["papers"], cfg)
+        except Exception:  # noqa: BLE001
+            log.exception("summary failed")
     out.write_text(json.dumps(report, indent=1, ensure_ascii=False))
 
     index = load_json(DATA / "index.json", [])
@@ -116,14 +121,30 @@ def run(lookback: int | None, dry_run: bool = False, limit_assess: int | None = 
     return out
 
 
+def resummarize(date: str) -> None:
+    """Regenerate only the briefing for an existing digest (no fetching, no re-scoring)."""
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text())
+    path = DATA / f"{date}.json"
+    report = load_json(path, None)
+    if report is None:
+        raise SystemExit(f"no digest for {date}")
+    report["summary"] = llm.summarize(report["papers"], cfg)
+    path.write_text(json.dumps(report, indent=1, ensure_ascii=False))
+    log.info("re-summarized %s", path)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lookback", type=int, default=None, help="days to look back (default: config)")
     ap.add_argument("--dry-run", action="store_true", help="skip LLM calls and don't update seen state")
     ap.add_argument("--limit-assess", type=int, default=None, help="override full-text budget")
+    ap.add_argument("--resummarize", metavar="YYYY-MM-DD", help="only regenerate the briefing for that digest")
     a = ap.parse_args()
     logging.basicConfig(level=os.environ.get("LOGLEVEL", "INFO"), format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-    run(a.lookback, a.dry_run, a.limit_assess)
+    if a.resummarize:
+        resummarize(a.resummarize)
+    else:
+        run(a.lookback, a.dry_run, a.limit_assess)
 
 
 if __name__ == "__main__":
