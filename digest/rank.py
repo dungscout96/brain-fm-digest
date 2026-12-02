@@ -13,9 +13,18 @@ def norm_title(t: str) -> str:
 
 
 def _kw_regex(terms):
-    parts = [re.escape(t).replace(r"\ ", r"[\s-]?").replace(r"\-", r"[\s-]?") for t in terms]
-    # short all-caps acronyms need word boundaries; others may be prefixes (pretrain -> pretraining)
-    return re.compile(r"(?<![A-Za-z])(" + "|".join(parts) + ")", re.I)
+    """Acronyms (>=2 capitals, e.g. EEG, MEG, fMRI, BCI) match case-sensitively as whole words (plural ok),
+    so 'MEG' doesn't hit 'MegAD'. Other terms match case-insensitively as word prefixes (pretrain -> pretraining)."""
+    acr, words = [], []
+    for t in terms:
+        (acr if sum(ch.isupper() for ch in t) >= 2 else words).append(t)
+    sep = lambda t: re.escape(t).replace(r"\ ", r"[\s-]?").replace(r"\-", r"[\s-]?")  # noqa: E731
+    pats = []
+    if acr:
+        pats.append(r"(?<![A-Za-z0-9])(?:" + "|".join(sep(t) for t in acr) + r")s?(?![A-Za-z0-9])")
+    if words:
+        pats.append(r"(?i:(?<![A-Za-z])(?:" + "|".join(sep(t) for t in words) + r"))")
+    return re.compile("|".join(pats))
 
 
 def keyword_filter(papers: list[dict], cfg: dict) -> list[dict]:
