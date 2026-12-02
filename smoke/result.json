@@ -1,0 +1,174 @@
+{
+ "ran_at": "2026-12-02T15:14:58.919430",
+ "neurips_site": {
+  "status": "ok",
+  "n": 9275
+ },
+ "openreview": {
+  "status": "failed: 403 Client Error: Forbidden for url: https://api2.openreview.net/notes?content.venueid=NeurIPS.cc%2F2026%2FConference&limit=1000&offset=0"
+ },
+ "arxiv_rss": {
+  "status": "ok",
+  "n": 949
+ },
+ "arxiv_api": {
+  "status": "ok",
+  "n": 30
+ },
+ "neurips_keyword_matched": 40,
+ "brain_of_found": true,
+ "sample": [
+  {
+   "title": "Brain-OF: An Omnifunctional Foundation Model for fMRI, EEG and MEG",
+   "venue": "NeurIPS 2026 (Poster)",
+   "tier": "T1",
+   "neurips26": true,
+   "bigtech": [],
+   "arxiv": "2602.23410",
+   "url": "https://neurips.cc/virtual/2026/poster/155505"
+  },
+  {
+   "title": "A Confound-Controlled EEG Handwriting Dataset for Foundation Models",
+   "venue": "NeurIPS 2026 (Poster)",
+   "tier": "T1",
+   "neurips26": true,
+   "bigtech": [],
+   "arxiv": null,
+   "url": "https://neurips.cc/virtual/2026/poster/139358"
+  },
+  {
+   "title": "A Hierarchical Tokenization Framework for Voxel-Level fMRI Representation Learning",
+   "venue": "NeurIPS 2026 (Poster)",
+   "tier": "T1",
+   "neurips26": true,
+   "bigtech": [],
+   "arxiv": "2611.11081",
+   "url": "https://neurips.cc/virtual/2026/poster/153906"
+  },
+  {
+   "title": "AVID: A 5T fMRI Dataset for Benchmarking Auditory-induced Visual Mental Imagery Decoding",
+   "venue": "NeurIPS 2026 (Poster)",
+   "tier": "T1",
+   "neurips26": true,
+   "bigtech": [],
+   "arxiv": "2611.02593",
+   "url": "https://neurips.cc/virtual/2026/poster/139564"
+  },
+  {
+   "title": "Achieve Latency-Efficient Temporal-Coding Spiking LLMs via Discretization-Aware Conversion",
+   "venue": "NeurIPS 2026 (Poster)",
+   "tier": "T1",
+   "neurips26": true,
+   "bigtech": [],
+   "arxiv": null,
+   "url": "https://neurips.cc/virtual/2026/poster/154129"
+  },
+  {
+   "title": "BrainCoT: A Multi-Task Zero-Shot Brain Signal Foundation Model with Neurometric-Anchored Chain-of-Thought Reasoning",
+   "venue": "NeurIPS 2026 (Poster)",
+   "tier": "T1",
+   "neurips26": true,
+   "bigtech": [],
+   "arxiv": "2611.09082",
+   "url": "https://neurips.cc/virtual/2026/poster/155614"
+  },
+  {
+   "title": "BrainPro: Process-conditioned Pretraining with Topographic Retrieval for Large EEG Models",
+   "venue": "NeurIPS 2026 (Poster)",
+   "tier": "T1",
+   "neurips26": true,
+   "bigtech": [],
+   "arxiv": null,
+   "url": "https://neurips.cc/virtual/2026/poster/148573"
+  },
+  {
+   "title": "CLEF: EEG Foundation Models for Learning Clinical Semantics",
+   "venue": "NeurIPS 2026 (Poster)",
+   "tier": "T1",
+   "neurips26": true,
+   "bigtech": [],
+   "arxiv": null,
+   "url": "https://neurips.cc/virtual/2026/poster/148625"
+  },
+  {
+   "title": "CORTEG: Foundation Models Enable Cross-Modality Representation Transfer from Scalp to Intracranial Brain Recordings",
+   "venue": "NeurIPS 2026 (Poster)",
+   "tier": "T1",
+   "neurips26": true,
+   "bigtech": [],
+   "arxiv": "2605.10337",
+   "url": "https://neurips.cc/virtual/2026/poster/154557"
+  },
+  {
+   "title": "Cephalonauts One: A deep fMRI dataset for decoding naturalistic speech in the human brain",
+   "venue": "NeurIPS 2026 (Poster)",
+   "tier": "T1",
+   "neurips26": true,
+   "bigtech": [],
+   "arxiv": "2610.03558",
+   "url": "https://neurips.cc/virtual/2026/poster/139123"
+  },
+  {
+   "title": "DEFT: Disentanglement-Enhanced Fine-Tuning for EEG Foundation Models",
+   "venue": "NeurIPS 2026 (Poster)",
+   "tier": "T1",
+   "neurips26": true,
+   "bigtech": [
+    "Microsoft"
+   ],
+   "arxiv": "2610.14497",
+   "url": "https://neurips.cc/virtual/2026/poster/149268"
+  },
+  {
+   "title": "Do Speech BCIs Need Larger Models? Rethinking Neural Decoding beyond Scaling",
+   "venue": "NeurIPS 2026 (Poster)",
+   "tier": "T1",
+   "neurips26": true,
+   "bigtech": [],
+   "arxiv": "2610.23175",
+   "url": "https://neurips.cc/virtual/2026/poster/154135"
+  }
+ ],
+ "all_matched_titles": [
+  "Rest-Tuning: Data-Efficient Adaptation of EEG Foundation Models to Individuals via Resting-State Signals",
+  "EcoGEO: Trajectory-Aware Evidence Ecosystems for Web-Enabled LLM Search Agents",
+  "A Hierarchical Tokenization Framework for Voxel-Level fMRI Representation Learning",
+  "Achieve Latency-Efficient Temporal-Coding Spiking LLMs via Discretization-Aware Conversion",
+  "Do Speech BCIs Need Larger Models? Rethinking Neural Decoding beyond Scaling",
+  "MENDR: Manifold-Embedded Neural Data Representations for Channel-Agnostic EEG Foundation Modeling",
+  "BrainCoT: A Multi-Task Zero-Shot Brain Signal Foundation Model with Neurometric-Anchored Chain-of-Thought Reasoning",
+  "Multi-Level Alignment Framework for Long-Term Olfactory Neural Decoding",
+  "What do EEG Foundation Models Capture from Human Brain Signals?",
+  "EEG Benchmarking Needs a Task Specification Layer: NeuroDoc for Rulebook-Guided, Executable Benchmark Construction",
+  "DEFT: Disentanglement-Enhanced Fine-Tuning for EEG Foundation Models",
+  "NeuroAtlas: Benchmarking Foundation Models for Clinical EEG and Brain-Computer Interfaces",
+  "L-FAME: Longitudinal Focused Attention Meditation EEG Dataset and Benchmark",
+  "SICAF: Time-Varying Focus Bottleneck for Self-Supervised Event-Based Optical Flow with Spiking Neural Network",
+  "SGNNBench: A Holistic Evaluation of Spiking Graph Neural Networks on Large-scale Graphs",
+  "A Confound-Controlled EEG Handwriting Dataset for Foundation Models",
+  "Mechanistic Interpretability of EEG Foundation Models via Sparse Autoencoders",
+  "SPERA: Spherical Prior EEG Foundation Model with Geometry- and Frequency-Aware Latent Prediction",
+  "Semantic-Level Invariant Representation Learning for Cross-Hospital Clinical EEG Modeling",
+  "Brain-OF: An Omnifunctional Foundation Model for fMRI, EEG and MEG",
+  "FlatClip: Reusing Image Foundation Models for fMRI Representation Learning via Cortical Flatmaps",
+  "fNIRSAtlas: A Large-Scale Benchmark for Functional Near-Infrared Spectroscopy Classification",
+  "EcoGym: Evaluating LLMs for Long-Horizon Plan-and-Execute in Interactive Economies",
+  "CORTEG: Foundation Models Enable Cross-Modality Representation Transfer from Scalp to Intracranial Brain Recordings",
+  "MegaStyle: Constructing Diverse and Scalable Style Dataset via Consistent Text-to-Image Style Mapping",
+  "BrainPro: Process-conditioned Pretraining with Topographic Retrieval for Large EEG Models",
+  "EEGFaceSem: An EEG Benchmark with Paired Generative Latents for Semantic Visual Modeling",
+  "LEAF: Language-EEG Aligned Foundation Model for Brain-Computer Interfaces",
+  "MindAlign: Bridging EEG, Vision, and Language for Zero-Shot Visual Decoding",
+  "Few-Shot Cross-Day Neural Decoding of Attempted Handwriting",
+  "AVID: A 5T fMRI Dataset for Benchmarking Auditory-induced Visual Mental Imagery Decoding",
+  "QiMeng-MegaKernel: LLMs Optimizing LLM Inference via Automated MegaKernel Generation",
+  "What Do EEG Representations Reveal? Multiview Neural Representations to Demystify the EEG-Visual Alignment",
+  "Standing on the Shoulders of Giants: Rethinking EEG Foundation Model Pretraining via Multi-Teacher Distillation",
+  "Omni-SpikeDet: A Spiking Open-World Detector with Dynamic Text–Image Alignment",
+  "Cephalonauts One: A deep fMRI dataset for decoding naturalistic speech in the human brain",
+  "CLEF: EEG Foundation Models for Learning Clinical Semantics",
+  "Neuro-KE: Knowledge-Guided Interfaces for Semantically Grounded EEG Foundation Models",
+  "Vibe-Spike: An Energy-Preserving EEG Foundation Model Through the Landscape of Neural Coherence",
+  "EEG-X: Toward Device-Agnostic and Noise-Robust Foundation Models for EEG"
+ ]
+}
