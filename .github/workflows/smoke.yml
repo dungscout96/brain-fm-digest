@@ -1,0 +1,23 @@
+name: smoke test
+on:
+  push:
+    branches: [smoke-test]
+    paths: [smoke/run.py, .github/workflows/smoke.yml, digest/**]
+permissions:
+  contents: write
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - env:
+          OPENREVIEW_USERNAME: ${{ secrets.OPENREVIEW_USERNAME }}
+          OPENREVIEW_PASSWORD: ${{ secrets.OPENREVIEW_PASSWORD }}
+        run: python smoke/run.py
+      - run: |
+          git config user.name "smoke bot"; git config user.email "actions@users.noreply.github.com"
+          git add smoke/result.json && git commit -m "smoke result" && git push
