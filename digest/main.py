@@ -50,6 +50,11 @@ def run(lookback: int | None, dry_run: bool = False, limit_assess: int | None = 
 
     mailto = cfg["sources"]["openalex"].get("mailto", "")
     for p in relevant:
+        if not p["id"].startswith("arxiv:") and not p.get("arxiv_id") and p["source"] in ("neurips.cc", "OpenReview"):
+            aid = fetch.openalex_find_arxiv_by_title(p["title"], mailto)
+            if aid:  # prefer arXiv for full text and NotebookLM
+                p.update(arxiv_id=aid, url_notebook=f"https://arxiv.org/abs/{aid}",
+                         fulltext_url=f"https://arxiv.org/html/{aid}", url_pdf=f"https://arxiv.org/pdf/{aid}")
         if p["id"].startswith("arxiv:") and not p.get("affiliations"):
             oa = fetch.openalex_lookup_arxiv(p["id"].split(":", 1)[1], mailto)
             if oa:

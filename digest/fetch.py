@@ -288,7 +288,69 @@ def fetch_openreview(cfg: dict, cutoff: dt.date) -> list[dict]:
     return out
 
 
+# ---------------------------------------------------------------- NeurIPS accepted-papers list
+def fetch_neurips_site(cfg: dict, cutoff: dt.date) -> list[dict]:
+    """Accepted papers from neurips.cc's virtual-site data file (no date filter; seen-state handles repeats)."""
+    out = []
+    for year in cfg["sources"]["neurips_site"].get("years", []):
+        r = _get(f"https://neurips.cc/static/virtual/data/neurips-{year}-orals-posters.json")
+        js = r.json()
+        items = js.get("results", js) if isinstance(js, dict) else js
+        for it in items:
+            title = it.get("name") or it.get("title") or ""
+            authors, affs = [], []
+            for a in it.get("authors") or []:
+                if isinstance(a, dict):
+                    authors.append(a.get("fullname") or a.get("name") or "")
+                    if a.get("institution"):
+                        affs.append(a["institution"])
+                else:
+                    authors.append(str(a))
+            kind = it.get("eventtype") or it.get("type") or "Poster"
+            site = it.get("virtualsite_url") or ""
+            if site.startswith("/"):
+                site = "https://neurips.cc" + site
+            purl = it.get("paper_url") or site
+            fid = re.search(r"id=([\w-]+)", purl or "")
+            out.append(paper(
+                id=f"openreview:{fid.group(1)}" if fid else f"neurips{year}:{it.get('id', title[:40])}",
+                source="neurips.cc", title=title, abstract=it.get("abstract") or "",
+                authors=authors, affiliations=sorted(set(affs)),
+                published=f"{year}-12-01", venue=f"NeurIPS {year} ({kind})", venue_text=f"NeurIPS {year} {kind}",
+                url_abs=site or purl, url_pdf=f"https://openreview.net/pdf?id={fid.group(1)}" if fid else "",
+                url_notebook=site or purl, fulltext_url="",
+            ))
+    log.info("neurips.cc: %d accepted papers (pre-keyword filter)", len(out))
+    return out
+
+
+def openalex_find_arxiv_by_title(title: str, mailto: str = "") -> str | None:
+    """Find an arXiv id for a paper known only by title (e.g. from the NeurIPS list)."""
+    try:
+        params = {"filter": f"title.search:{re.sub(r'[^\w\s-]', ' ', title)[:200]}", "per-page": 10}
+        if mailto:
+            params["mailto"] = mailto
+        r = _get("https://api.openalex.org/works", params=params, tries=1)
+        want = re.sub(r"[^a-z0-9]", "", title.lower())
+        for w in r.json().get("results", []):
+            got = re.sub(r"[^a-z0-9]", "", (w.get("title") or "").lower())
+            if got != want:
+                continue
+            for loc in [w.get("primary_location") or {}] + (w.get("locations") or []):
+                for u in (loc.get("landing_page_url") or "", loc.get("pdf_url") or ""):
+                    m = re.search(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5})", u)
+                    if m:
+                        return m.group(1)
+            m = re.search(r"arxiv\.(\d{4}\.\d{4,5})", (w.get("doi") or "").lower())
+            if m:
+                return m.group(1)
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+
+
 FETCHERS = {
+    "neurips_site": fetch_neurips_site,
     "arxiv_rss": fetch_arxiv_rss,
     "arxiv": fetch_arxiv,
     "biorxiv": fetch_biorxiv,

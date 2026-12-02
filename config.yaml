@@ -81,6 +81,9 @@ sources:
       - brain decoding large-scale pretraining
       - brain-computer interface foundation model
       - neural signal representation learning
+  neurips_site:        # neurips.cc accepted-papers list; no date filter (anything not yet seen is new)
+    enabled: true
+    years: [2026]
   openreview:          # accepted papers; no date filter (anything not yet seen is new)
     enabled: true
     venue_ids:
