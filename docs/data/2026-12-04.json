@@ -1,0 +1,674 @@
+{
+ "date": "2026-12-04",
+ "window": {
+  "from": "2026-12-01",
+  "to": "2026-12-04",
+  "days": 3
+ },
+ "sources": {
+  "conference_sites": "ok (21963)",
+  "arxiv_rss": "ok (759)",
+  "arxiv": "ok (18)",
+  "biorxiv": "ok (397)",
+  "openalex": "ok (413)"
+ },
+ "counts": {
+  "candidates": 35,
+  "relevant": 15,
+  "by_tier": {
+   "T1": 0,
+   "T2": 1,
+   "T3": 4,
+   "P": 10
+  },
+  "must_read": 0
+ },
+ "themes": [
+  "Pretraining methods",
+  "Architectures & tokenization",
+  "Scaling & efficiency",
+  "Multimodal alignment",
+  "Generalization & adaptation",
+  "Benchmarks & evaluation",
+  "Datasets",
+  "Interpretability & NeuroAI",
+  "Downstream applications",
+  "Other"
+ ],
+ "papers": [
+  {
+   "id": "doi:10.1162/imag.a.1516",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "Linear Maps, Contrastive Alignment: A Principled Strategy for fMRI Decoding Consistent Across Modalities",
+   "authors": [
+    "Matteo Ciferri",
+    "Matteo Ferrante",
+    "Nicola Toschi"
+   ],
+   "affiliations": [
+    "Athinoula A. Martinos Center for Biomedical Imaging",
+    "Not stated in the provided text (authors: Ciferri, Ferrante, Toschi)",
+    "University of Rome Tor Vergata"
+   ],
+   "published": "2026-12-02",
+   "venue": "Imaging Neuroscience",
+   "tier": "T2",
+   "rank_tier": "T2",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Downstream applications",
+   "modality": "fMRI",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Systematic comparison showing linear decoders trained with contrastive loss beat ridge and shallow nonlinear decoders for fMRI-to-embedding retrieval across vision, language, and audio.",
+   "strength": "Cross-modality (vision, language, audio) comparison yields a practical, simple baseline recommendation.",
+   "weakness": "Abstract only: no details on splits, baselines, or variance; not a foundation model; limited novelty.",
+   "read_level": "abstract only",
+   "url_abs": "https://doi.org/10.1162/imag.a.1516",
+   "url_pdf": "",
+   "url_notebook": "https://doi.org/10.1162/imag.a.1516",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.04367",
+   "also_ids": null,
+   "source": "arXiv",
+   "title": "Scaling fMRI Foundation Models with Native-Space Data from Heterogeneous Public Studies",
+   "authors": [
+    "Xujin Chris Liu",
+    "Connor Lane",
+    "Hassan Muhammad",
+    "Tanishq Abraham",
+    "Paul Scotti"
+   ],
+   "affiliations": [
+    "NYU",
+    "Sophont"
+   ],
+   "published": "2026-12-04",
+   "venue": "",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Scaling & efficiency",
+   "secondary_theme": "Datasets",
+   "modality": "fMRI",
+   "novelty": 3,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Minimal native-space fMRI preprocessing (rigid registration only) enabling MAE pretraining on ~22k hours of OpenNeuro across 837 studies; data shards and weights released.",
+   "strength": "Large released corpus, honest caveats, matched HCP native-vs-MNI comparison, scaling subsets, seeds, thorough appendix.",
+   "weakness": "Scaling gains modest and inconsistent; fixed 200k-step budget; the full model trails CortexMAE-V and does not beat simple baselines.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.04367",
+   "url_pdf": "https://arxiv.org/pdf/2612.04367",
+   "url_notebook": "https://arxiv.org/abs/2612.04367",
+   "code_url": "github.com/SophontAI/native-fmri-pretraining; huggingface.co/medarc/native-fmri-pretraining"
+  },
+  {
+   "id": "doi:10.31234/osf.io/wy4ad_v1",
+   "also_ids": [
+    "doi:10.31234/osf.io/wy4ad"
+   ],
+   "source": "OpenAlex",
+   "title": "AI Foundation Models for Functional MRI: A Systematic Review of Model Design, Training Strategies, and Clinical Applications",
+   "authors": [
+    "Katayoun Niki Maleki",
+    "Marzieh Zare",
+    "Aref Pariz",
+    "Krishnendu Vyas",
+    "Anujit Saha",
+    "Connor Dalby",
+    "Austin Jon Dibble",
+    "Arkajyoti Mitra",
+    "Imtiaz Hossain",
+    "Michele Svanera",
+    "Binu P. Thomas",
+    "Albert Montillo",
+    "Hamed Ekhtiari"
+   ],
+   "affiliations": [],
+   "published": "2026-12-01",
+   "venue": "PsyArXiv (OSF Preprints)",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Downstream applications",
+   "modality": "fMRI",
+   "novelty": 2,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Systematic review of 37 fMRI foundation models cataloguing pretraining data, architectures, objectives, adaptation, zero/few-shot evaluation, and clinical and non-clinical applications.",
+   "strength": "Systematic search and extraction; quantifies gaps in zero/few-shot and generalization evaluation across 37 models.",
+   "weakness": "Review only: no re-evaluation of models, so benchmark conclusions rest on self-reported, non-comparable results.",
+   "read_level": "abstract only",
+   "url_abs": "https://doi.org/10.31234/osf.io/wy4ad_v1",
+   "url_pdf": "",
+   "url_notebook": "https://doi.org/10.31234/osf.io/wy4ad_v1",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.20944/preprints202612.0182.v1",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "A Tale of Two Foundations: Measuring EEG Foundation Models Against the Evolution of Large Language Models",
+   "authors": [
+    "Zheng Chen"
+   ],
+   "affiliations": [],
+   "published": "2026-12-02",
+   "venue": "Preprints.org",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Other",
+   "secondary_theme": "Pretraining methods",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Survey/position mapping six LLM eras (GPT-1 to o1/GPT-5) onto EEG foundation model work, with per-era transfer tests and open gaps.",
+   "strength": "Useful organizing framework separating brain-trained FMs from general models applied to EEG features.",
+   "weakness": "Narrative review with no experiments; the LLM-to-EEG analogy is loose; the stated cutoff date (25 Nov 2026) looks implausible.",
+   "read_level": "abstract only",
+   "url_abs": "https://doi.org/10.20944/preprints202612.0182.v1",
+   "url_pdf": "",
+   "url_notebook": "https://doi.org/10.20944/preprints202612.0182.v1",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.21203/rs.3.rs-10225598/v1",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "URAD-Net: A Universal Residual-Attention Deep Learning Architecture for Cross-Domain Biomedical Signal Artifact Removal",
+   "authors": [
+    "Harsh Gujral",
+    "Akshita Sharma",
+    "Tanu Wadhera"
+   ],
+   "affiliations": [
+    "Indian Institute of Information Technology Una",
+    "Indian Institute of Technology Jammu",
+    "Model Institute of Engineering and Technology (MIET), Jammu"
+   ],
+   "published": "2026-12-02",
+   "venue": "Research Square",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Downstream applications",
+   "secondary_theme": "Architectures & tokenization",
+   "modality": "multi",
+   "novelty": 1,
+   "rigor": 1,
+   "verdict": "SKIP",
+   "whats_new": "Small 280K-parameter dilated residual CNN with temporal and cross-channel attention and gated residual artifact subtraction, trained separately per domain on EEG, ECG and synthetic speech denoising.",
+   "strength": "Candid limitations section; ablations and multi-seed checks reported honestly, showing components don't matter.",
+   "weakness": "Single subject/recording per domain, synthetic artifacts, no train/test split; ablation shows no component helps.",
+   "read_level": "full text",
+   "url_abs": "https://doi.org/10.21203/rs.3.rs-10225598/v1",
+   "url_pdf": "https://www.researchsquare.com/article/rs-10225598/latest.pdf",
+   "url_notebook": "https://doi.org/10.21203/rs.3.rs-10225598/v1",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.05150",
+   "also_ids": [],
+   "source": "arXiv",
+   "title": "MindPrism: Faithful fMRI-to-Image Reconstruction through Structured Conditioning and Initialization",
+   "authors": [
+    "Yoohwan Hwang",
+    "Sangmin Jo",
+    "Wootaek Jeong",
+    "Heung-Il Suk"
+   ],
+   "affiliations": [
+    "Department of Artificial Intelligence, Korea University, Seoul, South Korea"
+   ],
+   "published": "2026-12-04",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Downstream applications",
+   "secondary_theme": "Interpretability & NeuroAI",
+   "modality": "fMRI",
+   "novelty": 3,
+   "rigor": 4,
+   "verdict": "SKIM",
+   "whats_new": "fMRI-to-image reconstruction conditioned on a decomposed CLIP condition (coarse-to-fine scene semantics plus token residuals with direction and norm losses), and a training-free high-pass noise initialization.",
+   "strength": "Thorough ablations, bootstrap tests, external evaluators, per-subject results, and test-time interventions; gains hold with a single estimator.",
+   "weakness": "Gains over Brain-IT are small; the pipeline is built on Brain-IT's low-level branch and synthetic fMRI, and only NSD is used.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.05150",
+   "url_pdf": "https://arxiv.org/pdf/2612.05150",
+   "url_notebook": "https://arxiv.org/abs/2612.05150",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.05228",
+   "also_ids": [],
+   "source": "arXiv",
+   "title": "Evaluating Resting-State EEG Foundation Models for Psychiatric Classification: Clinical Specificity, Cohort Composition, and Zero-Shot Cross-Site Transfer",
+   "authors": [
+    "Jasmeet Singh Bindra",
+    "Siddharth Panwar"
+   ],
+   "affiliations": [
+    "Indian Institute of Technology Mandi"
+   ],
+   "published": "2026-12-04",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Downstream applications",
+   "modality": "EEG",
+   "novelty": 3,
+   "rigor": 4,
+   "verdict": "SKIM",
+   "whats_new": "Benchmark of 7 EEG foundation models plus Riemannian, spectral and deep baselines on psychiatric EEG, showing control-cohort provenance shortcuts, near-chance within-clinic specificity, and unstable zero-shot cross-site transfer.",
+   "strength": "Thorough shortcut/provenance controls, subject-disjoint CV, paired bootstrap with Holm correction, and a pretraining-exposure matrix.",
+   "weakness": "Small external cohorts (N=53–121), a single source archive, and no code released until acceptance.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.05228",
+   "url_pdf": "https://arxiv.org/pdf/2612.05228",
+   "url_notebook": "https://arxiv.org/abs/2612.05228",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.06066",
+   "also_ids": [],
+   "source": "arXiv",
+   "title": "EVA-Reason: Learning Adaptive Evidence Acquisition for Neuroimaging Reasoning",
+   "authors": [
+    "Mohammad H. Abbasi",
+    "Gustavo Chau Loo Kung",
+    "Ehsan Adeli"
+   ],
+   "affiliations": [
+    "Stanford University"
+   ],
+   "published": "2026-12-04",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Downstream applications",
+   "secondary_theme": "Benchmarks & evaluation",
+   "modality": "other",
+   "novelty": 3,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Distills a frontier-LLM tool-use policy into a 3B VLM that sequentially requests FreeSurfer measurements for NeuroQA brain-MRI QA, plus a representation-to-generation probing analysis.",
+   "strength": "Careful paired stats, matched controls (static evidence, one-shot selector), and a second backbone; code released.",
+   "weakness": "Tool outputs are the FreeSurfer values that determine the labels; the MRI is nearly irrelevant, so it is a benchmark-specific tool-use result.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.06066",
+   "url_pdf": "https://arxiv.org/pdf/2612.06066",
+   "url_notebook": "https://arxiv.org/abs/2612.06066",
+   "code_url": "https://github.com/mhabbasiit/eva-reason"
+  },
+  {
+   "id": "arxiv:2612.02712",
+   "also_ids": [
+    "openalex:W7242345911"
+   ],
+   "source": "arXiv",
+   "title": "Language as a First-Class Citizen in Multimodal Representation Learning",
+   "authors": [
+    "Yipeng Sun",
+    "Andreas Maier"
+   ],
+   "affiliations": [
+    "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+    "Pattern Recognition Lab, Friedrich-Alexander-Universität Erlangen-Nürnberg"
+   ],
+   "published": "2026-12-01",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Multimodal alignment",
+   "secondary_theme": "Generalization & adaptation",
+   "modality": "multi",
+   "novelty": 3,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Trains encoders with an orthogonal shared/private split, optimizing language-shared variance fraction η as an objective, then connects unseen frozen LLMs via a closed-form text-only bridge; includes a from-scratch NSD fMRI encoder.",
+   "strength": "Broad cross-LLM transfer (six families), clear η ablation with seeds, and native-perception preservation checks.",
+   "weakness": "fMRI is a minor side result (one subject, ~25-30% judged accuracy); evaluation relies on one LLM judge, n=300.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.02712",
+   "url_pdf": "https://arxiv.org/pdf/2612.02712",
+   "url_notebook": "https://arxiv.org/abs/2612.02712",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.04747",
+   "also_ids": [],
+   "source": "arXiv",
+   "title": "EgoPVA: When and Where Must We Look? Benchmarking Precise Visual Attention on Egocentric AI Glasses",
+   "authors": [
+    "Yuhong Zhang",
+    "Ye Tian",
+    "Guanhua Chen",
+    "Anthony L. Hu",
+    "Tiantian Xie",
+    "Ci-Jun Gao",
+    "Elina Wang",
+    "Jie Cui",
+    "Yuchen Xu",
+    "Lalith Kumar Sree Datta Sasubilli",
+    "Ying Choon Wu",
+    "Derek F. Wong",
+    "Tajana Rosing",
+    "Gert Cauwenberghs",
+    "Tzyy-Ping Jung"
+   ],
+   "affiliations": [
+    "City University of Hong Kong",
+    "University of California, San Diego",
+    "University of Macau",
+    "University of Michigan"
+   ],
+   "published": "2026-12-04",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Datasets",
+   "modality": "multi",
+   "novelty": 3,
+   "rigor": 2,
+   "verdict": "SKIM",
+   "whats_new": "Defines 'precise visual attention' events with egocentric Aria video/IMU/gaze plus 2-channel mobile EEG; benchmarks VLMs on event validation and target localization, plus EEG classification and gaze calibration.",
+   "strength": "Novel task definition; multimodal Aria+EEG data; honest reporting of annotator disagreement (Fleiss κ 0.38).",
+   "weakness": "Labels partly LLM-assisted; EEG is 2 channels with no foundation-model baselines; test leakage risk across same-participant recordings.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.04747",
+   "url_pdf": "https://arxiv.org/pdf/2612.04747",
+   "url_notebook": "https://arxiv.org/abs/2612.04747",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.06184",
+   "also_ids": [],
+   "source": "arXiv",
+   "title": "DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark",
+   "authors": [
+    "Sanae Belfrouh",
+    "Fatima Zahra Salmam",
+    "Rahhal Errattahi",
+    "Owais Mujtaba Khanday",
+    "Mohamed Baha Ben Ticha",
+    "Marc Ouellet",
+    "Jose A. Gonzalez-Lopez"
+   ],
+   "affiliations": [
+    "CIMCYC, University of Granada",
+    "CITIC, University of Granada",
+    "Chouaib Doukkali University, El Jadida, Morocco",
+    "University of Granada, Spain"
+   ],
+   "published": "2026-12-04",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Datasets",
+   "secondary_theme": "Benchmarks & evaluation",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 3,
+   "verdict": "SKIP",
+   "whats_new": "First single-speaker, eight-session EEG corpus of imagined and articulated Moroccan Darija words, with predefined cross-session partitions, detectability bounds and artifact controls.",
+   "strength": "Honest null results with detectability bounds, nested selection, and multiple controls; transparent reporting.",
+   "weakness": "Single participant (a team member), no EMG, fixed block order, and imagined decoding at chance.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.06184",
+   "url_pdf": "https://arxiv.org/pdf/2612.06184",
+   "url_notebook": "https://arxiv.org/abs/2612.06184",
+   "code_url": "https://osf.io/2n7f9"
+  },
+  {
+   "id": "arxiv:2612.04233",
+   "also_ids": null,
+   "source": "arXiv",
+   "title": "An Empirical Comparison of Pretraining Objectives for EEG Foundation Models",
+   "authors": [
+    "Jiansheng Niu",
+    "Maurice Abou Jaoude",
+    "Aravind Ravi",
+    "Taha Morshedzadeh",
+    "Nicolas Florez Torres",
+    "David Marcel Baum",
+    "Christopher Aimone"
+   ],
+   "affiliations": [
+    "InteraXon Inc"
+   ],
+   "published": "2026-12-02",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Pretraining methods",
+   "secondary_theme": "Interpretability & NeuroAI",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Controlled comparison of AR, MAE and subject-level contrastive pretraining on a shared tokenizer and GPT-2 backbone, with layer-wise probing and LEACE/Shapley erasure of classical EEG features.",
+   "strength": "Isolates the objective under shared data, tokenizer and backbone; three pretraining seeds; compute-matched control; layer-wise analysis.",
+   "weakness": "Four-channel Muse-only proprietary data and one tokenizer; the three objectives are not general across EEG setups; no external FM baselines.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.04233",
+   "url_pdf": "https://arxiv.org/pdf/2612.04233",
+   "url_notebook": "https://arxiv.org/abs/2612.04233",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.03068",
+   "also_ids": [
+    "openalex:W7242346375"
+   ],
+   "source": "arXiv",
+   "title": "Strong EEG Decoding without EEG-Specific Pretraining: A Simple Reversible Interface for Vision Backbones",
+   "authors": [
+    "Zi Liang",
+    "Haibo He",
+    "Peng Hu",
+    "Lian Li",
+    "Yisu Dong",
+    "Zebang Cheng",
+    "Qiang Lu",
+    "Biqing Huang",
+    "Nan Lin"
+   ],
+   "affiliations": [
+    "NetEase (China)",
+    "NetEase, Inc.",
+    "Peking Union Medical College Hospital",
+    "Shenzhen Technology University",
+    "Shenzhen University",
+    "Tsinghua University"
+   ],
+   "published": "2026-12-02",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Generalization & adaptation",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Parameter-free, invertible phase-interleaved temporal folding reshapes EEG into 2D tensors so ImageNet/DINOv3 vision backbones can be fully fine-tuned, matching or beating EEG foundation models on many benchmarks.",
+   "strength": "Useful cross-modal baseline; 12 datasets, 5-10 seeds, matched random-init and layout controls.",
+   "weakness": "Baseline numbers transcribed from other papers; per-task tuning vs fixed FM protocols; EEG-FM wins on several datasets.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.03068",
+   "url_pdf": "https://arxiv.org/pdf/2612.03068",
+   "url_notebook": "https://arxiv.org/abs/2612.03068",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.06225",
+   "also_ids": [],
+   "source": "arXiv",
+   "title": "GLANCE: Global-Local Alignment of Neural and Contextual Embeddings for Brain-Language Sentence Retrieval",
+   "authors": [
+    "Mehrnaz Asadi",
+    "Parsa Razmara",
+    "Saba A. Farahani",
+    "S. Alireza Seyyed Mousavi",
+    "Hung Cao",
+    "Amir M. Rahmani",
+    "Terence D. Sanger"
+   ],
+   "affiliations": [
+    "University of California, Irvine",
+    "University of Southern California"
+   ],
+   "published": "2026-12-04",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Downstream applications",
+   "secondary_theme": "Multimodal alignment",
+   "modality": "iEEG/ECoG",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Sentence retrieval from sEEG (Brain Treebank) combining global sentence-embedding matching with ColBERT-style soft local word-level matching, plus masked-view consistency training.",
+   "strength": "Careful temporally blocked splits with buffers, duration-matched distractors, transcript dedup, multiple seeds, and several adapted baselines.",
+   "weakness": "Absolute gains are marginal (R@10 ~15% vs 10% chance), and GLANCE loses to SSENSE on 2 of 4 baseline recordings.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.06225",
+   "url_pdf": "https://arxiv.org/pdf/2612.06225",
+   "url_notebook": "https://arxiv.org/abs/2612.06225",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.03320",
+   "also_ids": null,
+   "source": "arXiv",
+   "title": "BrainCARVE: Visual-Semantic Knowledge-Grounded Multimodal Relational Learning for Unpaired Brain Decoding",
+   "authors": [
+    "Wenjie Cai",
+    "Yuezhe Yang",
+    "Zhaowen Liu"
+   ],
+   "affiliations": [
+    "Northwestern Polytechnical University",
+    "The University of Sydney"
+   ],
+   "published": "2026-12-02",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Downstream applications",
+   "secondary_theme": "Multimodal alignment",
+   "modality": "multi",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Joint EEG/MEG/fMRI visual decoding on THINGS using concept-knowledge queries (MASK), cross-attention (KNA) and a relation-biased transformer (RST) on top of frozen InternViT-aligned encoders.",
+   "strength": "Broad baseline table across three modalities and three tasks, with subject-wise results and bootstrap CIs.",
+   "weakness": "Joint-learning gains are ~1 point (ablation, Table 11); headline gains likely come from the InternViT-L28 target swap.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.03320",
+   "url_pdf": "https://arxiv.org/pdf/2612.03320",
+   "url_notebook": "https://arxiv.org/abs/2612.03320",
+   "code_url": ""
+  }
+ ],
+ "summary": {
+  "headline": "The sharpest message this week is that EEG foundation-model claims need harder tests. One benchmark shows psychiatric EEG-FM results are driven by cohort-provenance shortcuts and fail cross-site, while another shows an EEG-agnostic ImageNet/DINOv3 backbone matches or beats EEG-FMs on many tasks. Treat both as baselines and controls for your own JEPA evaluation, and treat the fMRI scaling work as a cautionary parallel: more heterogeneous data brought only modest gains.",
+  "trends": [
+   {
+    "title": "EEG-FM evaluations expose shortcuts and weak baselines",
+    "detail": "Two papers undercut headline EEG-FM numbers from different angles: provenance and cohort confounds with near-chance clinical specificity, and a simple vision-backbone interface that rivals pretrained EEG models. A third finds the pretraining objective alone can be isolated, though only in a narrow setting.",
+    "paper_ids": [
+     "arxiv:2612.05228",
+     "arxiv:2612.03068",
+     "arxiv:2612.04233"
+    ]
+   },
+   {
+    "title": "fMRI foundation models: scale is not yet paying off",
+    "detail": "The native-space OpenNeuro MAE corpus shows modest, inconsistent scaling and does not beat simple baselines. The systematic review of 37 fMRI FMs finds zero/few-shot and generalization evaluation sparse and non-comparable.",
+    "paper_ids": [
+     "arxiv:2612.04367",
+     "doi:10.31234/osf.io/wy4ad_v1"
+    ]
+   },
+   {
+    "title": "Cross-modal alignment remains mostly fMRI-to-vision/language",
+    "detail": "Brain-to-image and language-bridging work is incremental and NSD-only, with small gains. EEG appears only as a minor modality, in a 2-channel egocentric benchmark.",
+    "paper_ids": [
+     "arxiv:2612.05150",
+     "arxiv:2612.02712",
+     "arxiv:2612.04747"
+    ]
+   }
+  ],
+  "highlights": [
+   {
+    "id": "arxiv:2612.05228",
+    "what": "Benchmarks 7 EEG foundation models and classical baselines on psychiatric resting-state EEG, finding control-cohort provenance shortcuts, near-chance within-clinic specificity and unstable zero-shot cross-site transfer.",
+    "why": "This is a template for rigorous benchmarking of brain foundation models: subject-disjoint CV, provenance controls, a pretraining-exposure matrix. Run your clinical and HBN-EEG downstream tasks through the same checks before claiming transfer.",
+    "caveat": "Small external cohorts (N=53–121), single source archive, code withheld until acceptance."
+   },
+   {
+    "id": "arxiv:2612.03068",
+    "what": "Introduces a parameter-free, invertible phase-interleaved temporal folding that lets ImageNet/DINOv3 backbones be fully fine-tuned on EEG, matching or beating EEG-FMs on many of 12 datasets.",
+    "why": "It is a cheap, strong baseline your JEPA model should be compared against, and it questions how much EEG-specific pretraining actually buys.",
+    "caveat": "Baseline numbers copied from other papers; per-task tuning versus fixed FM protocols."
+   },
+   {
+    "id": "arxiv:2612.04233",
+    "what": "Compares autoregressive, MAE and subject-level contrastive pretraining under a shared tokenizer and GPT-2 backbone, with layer-wise probing and feature erasure.",
+    "why": "It is a rare controlled objective comparison with compute-matched controls, and a useful design reference for a JEPA-versus-MAE ablation. Its probing and erasure analyses can also be reused.",
+    "caveat": "Four-channel proprietary Muse data, one tokenizer, no JEPA and no external FM baselines."
+   },
+   {
+    "id": "arxiv:2612.04367",
+    "what": "Pretrains MAE on ~22k hours of minimally preprocessed native-space fMRI from 837 OpenNeuro studies, releasing shards and weights.",
+    "why": "It is a close analogue of the large-public-data strategy for EEG: heterogeneous aggregation gave modest, inconsistent gains and did not beat simple baselines. Expect similar behavior when scaling EEG corpora.",
+    "caveat": "Fixed 200k-step budget; full model trails CortexMAE-V and simple baselines."
+   },
+   {
+    "id": "doi:10.31234/osf.io/wy4ad_v1",
+    "what": "Systematically reviews 37 fMRI foundation models across data, architectures, objectives, adaptation and zero/few-shot evaluation.",
+    "why": "It gives a map of the fMRI side for cross-modal EEG–fMRI alignment and quantifies evaluation gaps you can avoid in an EEG benchmark.",
+    "caveat": "Review only; relies on self-reported, non-comparable results from the original papers."
+   }
+  ],
+  "skip_note": "Skipped items were mostly fMRI-to-image reconstruction, MRI tool-use QA and LLM-bridging work with small gains, single-dataset evidence, or little EEG relevance."
+ }
+}

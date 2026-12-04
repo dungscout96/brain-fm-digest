@@ -1,5 +1,10 @@
 [
  {
+  "date": "2026-12-04",
+  "relevant": 15,
+  "must_read": 0
+ },
+ {
   "date": "2026-12-02",
   "relevant": 123,
   "must_read": 5
