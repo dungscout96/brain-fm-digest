@@ -6,20 +6,20 @@
   "days": 3
  },
  "sources": {
-  "conference_sites": "ok (21963)",
-  "arxiv_rss": "ok (614)",
-  "arxiv": "ok (0)",
-  "biorxiv": "ok (105)",
-  "openalex": "ok (219)"
+  "conference_sites": "ok (21962)",
+  "arxiv_rss": "ok (1544)",
+  "arxiv": "ok (8)",
+  "biorxiv": "ok (197)",
+  "openalex": "ok (313)"
  },
  "counts": {
-  "candidates": 12,
-  "relevant": 3,
+  "candidates": 25,
+  "relevant": 8,
   "by_tier": {
    "T1": 0,
    "T2": 0,
-   "T3": 0,
-   "P": 3
+   "T3": 3,
+   "P": 5
   },
   "must_read": 0
  },
@@ -36,6 +36,145 @@
   "Other"
  ],
  "papers": [
+  {
+   "id": "arxiv:2612.09130",
+   "also_ids": [],
+   "source": "arXiv",
+   "title": "From four electrodes to minutes-ahead forecasts: streaming, transferable and personal EEG models",
+   "authors": [
+    "Jesse Rong",
+    "Chen Sun"
+   ],
+   "affiliations": [
+    "Department of Biomedical Engineering, Carnegie Mellon University",
+    "Department of Biomedical Engineering, University of Southern California"
+   ],
+   "published": "2026-12-08",
+   "venue": "",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": true,
+   "theme": "Downstream applications",
+   "secondary_theme": "Generalization & adaptation",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 3,
+   "verdict": "SKIP",
+   "whats_new": "Challenge-winning ensemble of 74 compact causal networks for sleep-onset countdown from 4-channel EEG, with calibration-free user identification, cost-aware quantile decoding, and per-family outside-data admission.",
+   "strength": "Won the challenge (1st of 215) and passed the reproducibility audit; broad harmonised outside data with per-family twin tests.",
+   "weakness": "Task-specific engineered ensemble, not a foundation model; no FM baselines and little ablation evidence.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.09130",
+   "url_pdf": "https://arxiv.org/pdf/2612.09130",
+   "url_notebook": "https://arxiv.org/abs/2612.09130",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.21203/rs.3.rs-11492766/v1",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "AMSformer: A Transformer for Multi-channel Temporal Feature Modeling in Physiological Signal Classification",
+   "authors": [
+    "Jun Tu",
+    "Jiaqiu Hu"
+   ],
+   "affiliations": [
+    "Hubei University of Technology"
+   ],
+   "published": "2026-12-07",
+   "venue": "Research Square",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Architectures & tokenization",
+   "secondary_theme": "",
+   "modality": "multi",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Multi-scale convolutional tokenization with cross-channel mixing plus slot-based linear attention for multi-channel physiological time-series classification, mostly ECG with one small EEG dataset.",
+   "strength": "Subject-independent splits; reports six metrics, including AUROC and AUPRC, across three datasets.",
+   "weakness": "Not a brain FM; compares only against generic time-series Transformers, with no EEG FMs, one EEG dataset, and no variance.",
+   "read_level": "full text",
+   "url_abs": "https://doi.org/10.21203/rs.3.rs-11492766/v1",
+   "url_pdf": "https://www.researchsquare.com/article/rs-11492766/v1.pdf?c=1796632249000",
+   "url_notebook": "https://doi.org/10.21203/rs.3.rs-11492766/v1",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.1007/s11571-026-10620-2",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "Patient-specific seizure onset zone localization from intracranial EEG using self-supervised pretraining",
+   "authors": [
+    "Hussein Y. AbuKhalaf",
+    "Islam Momani",
+    "Amani M. Al-Ghraibah"
+   ],
+   "affiliations": [
+    "Department of Biomedical Engineering, Jordan University of Science & Technology, Irbid, Jordan",
+    "Jordan University of Science and Technology"
+   ],
+   "published": "2026-12-07",
+   "venue": "Cognitive Neurodynamics",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Downstream applications",
+   "secondary_theme": "Pretraining methods",
+   "modality": "iEEG/ECoG",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Applies Barlow Twins SSL per patient on HUP iEEG windows to classify channels as SOZ vs non-SOZ; includes ablation versus random init and linear probes.",
+   "strength": "Honest held-out-channel evaluation and label-scarcity ablation showing SSL benefit over random initialization.",
+   "weakness": "Per-patient training on a few selected patients; not a foundation model; no FM baselines; leakage-prone channel splits.",
+   "read_level": "abstract only",
+   "url_abs": "https://doi.org/10.1007/s11571-026-10620-2",
+   "url_pdf": "",
+   "url_notebook": "https://doi.org/10.1007/s11571-026-10620-2",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.10634",
+   "also_ids": [],
+   "source": "arXiv",
+   "title": "NeuroSync-Bench: A Leakage-Aware Benchmark for Simultaneous EEG-fMRI Representation Learning",
+   "authors": [
+    "Dongwook Kim",
+    "Gyutaek Oh",
+    "Hyungjin Chung",
+    "Byung-Hoon Kim"
+   ],
+   "affiliations": [
+    "Korea University",
+    "Yonsei Institute for Digital Healthcare",
+    "Yonsei University College of Medicine"
+   ],
+   "published": "2026-12-08",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Datasets",
+   "modality": "multi",
+   "novelty": 3,
+   "rigor": 4,
+   "verdict": "SKIM",
+   "whats_new": "Leakage-aware same-run EEG-fMRI segment retrieval benchmark with a source-aware pipeline over 8 simultaneous OpenNeuro datasets, plus controls and frozen-FM comparisons.",
+   "strength": "Careful leakage controls (nuisance baseline, lag, planted signal), subject-wise folds, cluster bootstrap, shared candidates.",
+   "weakness": "Weak signal (AUROC ~0.63 vs nuisance 0.585); FMs only frozen; two datasets have uncertain timing.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.10634",
+   "url_pdf": "https://arxiv.org/pdf/2612.10634",
+   "url_notebook": "https://arxiv.org/abs/2612.10634",
+   "code_url": ""
+  },
   {
    "id": "arxiv:2612.07192",
    "also_ids": null,
@@ -112,6 +251,40 @@
    "code_url": ""
   },
   {
+   "id": "doi:10.64898/2026.09.08.750266",
+   "also_ids": null,
+   "source": "biorxiv",
+   "title": "Task-optimized neural networks reveal distinct contributions of specialized and broader visual learning to neural representations of face familiarity",
+   "authors": [
+    "Abdelhedi, H.",
+    "Bakhtiari, S.",
+    "Jerbi, K."
+   ],
+   "affiliations": [
+    "Universite de Montreal"
+   ],
+   "published": "2026-12-07",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Interpretability & NeuroAI",
+   "secondary_theme": "Multimodal alignment",
+   "modality": "MEG",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Compares RSA alignment of MEG source responses (familiar/unfamiliar/scrambled faces) with CNNs trained on face, object, or dual objectives, resolving timing across V1, LOC, fusiform.",
+   "strength": "Controlled training-objective manipulation across seven architectures with millisecond, source-resolved brain-model comparison.",
+   "weakness": "Not a foundation model; single small MEG dataset, abstract-only evidence, unclear statistics and effect robustness.",
+   "read_level": "abstract only",
+   "url_abs": "https://www.biorxiv.org/content/10.64898/2026.09.08.750266v2",
+   "url_pdf": "https://www.biorxiv.org/content/10.64898/2026.09.08.750266v2.full.pdf",
+   "url_notebook": "https://www.biorxiv.org/content/10.64898/2026.09.08.750266v2",
+   "code_url": ""
+  },
+  {
    "id": "doi:10.64898/2026.12.04.771501",
    "also_ids": null,
    "source": "biorxiv",
@@ -146,26 +319,26 @@
   }
  ],
  "summary": {
-  "headline": "This is a thin batch, and the paper most relevant to your work is about evaluation hygiene, not modeling. The motor-imagery EEG study shows that exact test-trial copies inflate scores and can reorder decoders, so any foundation-model benchmark you use or build needs a duplicate audit. The fMRI-to-image retrieval paper is a useful cross-modal reference, but its main gains look backbone-driven.",
+  "headline": "This batch is thin, but two papers bear directly on evaluation rigor: one shows that exact test-trial copies in motor-imagery EEG benchmarks inflate scores and reorder decoders, and another is a leakage-aware EEG-fMRI benchmark whose signal is weak. If you benchmark brain foundation models, treat both as a checklist for deduplication and leakage controls before you trust any leaderboard number.",
   "trends": [
    {
-    "title": "Benchmark leakage can reorder model rankings",
-    "detail": "The motor-imagery paper uses controlled identity-swap and split-half experiments to show that duplicated test trials change both absolute scores and which decoder wins. This matters for any leaderboard-style comparison of brain foundation models.",
+    "title": "Leakage controls are becoming first-class",
+    "detail": "Both benchmark papers build explicit causal controls (identity swaps, placebo refits, nuisance baselines, lag and planted-signal tests) rather than just reporting scores. The shared message is that headline numbers in EEG benchmarks are often partly artifacts of the data pipeline.",
     "paper_ids": [
-     "arxiv:2612.07565"
+     "arxiv:2612.07565",
+     "arxiv:2612.10634"
     ]
    },
    {
-    "title": "Strict held-out protocols for generalization claims",
-    "detail": "Both papers lean on stricter splits: leave-subject-out across all 8 NSD subjects for zero-shot retrieval, and a held-out-run test for model selection in EEG. Cleaner protocols are becoming the baseline expectation.",
+    "title": "Cross-modal EEG-fMRI signal is still weak",
+    "detail": "Under careful controls, same-run EEG-fMRI retrieval barely clears a nuisance baseline, and frozen foundation models are not clearly better. Honest cross-modal alignment evidence is much thinner than the pretraining narrative suggests.",
     "paper_ids": [
-     "arxiv:2612.07192",
-     "arxiv:2612.07565"
+     "arxiv:2612.10634"
     ]
    },
    {
-    "title": "Stronger backbones may explain headline gains",
-    "detail": "In the brain-to-image paper, the large improvement over ZEBRA and BrainCoDec probably comes from the DINOv3 ViT. The privileged-information trick (fLoc maps used only in training) adds a smaller increment. Check which component is doing the work before borrowing a method.",
+    "title": "Privileged training signals for zero-shot transfer",
+    "detail": "Zero-shot cross-subject fMRI-to-image retrieval uses teacher-student distillation with training-only functional localizer maps. The gains look driven mostly by the stronger vision backbone, with the privileged signal adding a modest increment.",
     "paper_ids": [
      "arxiv:2612.07192"
     ]
@@ -174,17 +347,23 @@
   "highlights": [
    {
     "id": "arxiv:2612.07565",
-    "what": "Quantifies how exact test-trial copies in motor-imagery EEG benchmarks inflate scores, reorder decoders, and affect model selection, using exact refits, placebo controls, and a held-out-run selection test.",
-    "why": "If you pretrain on or benchmark against public EEG corpora, this is a template for a leakage audit (deduplicating trials across train/test and across runs) before reporting downstream numbers. Rankings among your baselines and your model could shift if duplicates are present.",
-    "caveat": "Only TS+LR, EEGNet and ShallowConvNet tested; the selection-cost result is statistically inconclusive."
+    "what": "Uses identity-swap and split-half experiments to quantify how exact test-trial copies inflate motor-imagery EEG scores, reorder decoder rankings, and affect model selection, with a held-out-run selection test.",
+    "why": "Duplicated trials across splits are a plausible hidden issue in the public EEG corpora you would pretrain and evaluate on. Run an exact-duplicate audit on your downstream benchmarks before comparing foundation models.",
+    "caveat": "Only three decoders tested; the model-selection cost result is statistically inconclusive."
+   },
+   {
+    "id": "arxiv:2612.10634",
+    "what": "Introduces NeuroSync-Bench, a leakage-aware same-run EEG-fMRI segment retrieval benchmark over 8 simultaneous OpenNeuro datasets, with controls and frozen foundation-model comparisons.",
+    "why": "It is the closest thing to a rigorous testbed for your EEG-fMRI alignment work. Its subject-wise folds, shared candidates, and nuisance baselines are worth copying even if you do not adopt the benchmark.",
+    "caveat": "AUROC ~0.63 vs nuisance 0.585; foundation models only frozen; timing uncertain in two datasets."
    },
    {
     "id": "arxiv:2612.07192",
-    "what": "Distills a teacher that sees functional localizer (fLoc) maps into a student that does not, enabling zero-shot cross-subject fMRI-to-image retrieval with a DINOv3 ViT on cortical flatmaps.",
-    "why": "It offers a concrete recipe for cross-subject transfer in a cross-modal setting, and the idea of training-only privileged inputs could carry over to EEG alignment, for example using subject-specific calibration signals. The leave-subject-out protocol across all 8 NSD subjects is a good evaluation model.",
-    "caveat": "fLoc adds only about 7-8 points, and about 1 point out-of-domain; DINOv3 likely drives most gains."
+    "what": "Trains a cortical-flatmap DINOv3 ViT by online teacher-student distillation, with fLoc maps as training-only privileged input, for zero-shot cross-subject fMRI-to-image retrieval on all 8 NSD subjects.",
+    "why": "The privileged-information distillation recipe could transfer to EEG, where cross-subject zero-shot retrieval is the hard part. Its ablations also show how much of a gain comes from the backbone rather than the method.",
+    "caveat": "Most gains likely stem from DINOv3; fLoc adds ~7-8 points, ~1 out-of-domain."
    }
   ],
-  "skip_note": "Only two papers were screened and both were marked SKIM, so there is little here on JEPA-style pretraining, HBN-EEG, or EEG-language alignment."
+  "skip_note": "Only three papers were screened, all preprints and rated skim-level; none introduces a new EEG pretraining method, and the common weakness is narrow model coverage or small effects."
  }
 }
