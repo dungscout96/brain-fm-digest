@@ -1,0 +1,190 @@
+{
+ "date": "2026-12-08",
+ "window": {
+  "from": "2026-12-05",
+  "to": "2026-12-08",
+  "days": 3
+ },
+ "sources": {
+  "conference_sites": "ok (21963)",
+  "arxiv_rss": "ok (614)",
+  "arxiv": "ok (0)",
+  "biorxiv": "ok (105)",
+  "openalex": "ok (219)"
+ },
+ "counts": {
+  "candidates": 12,
+  "relevant": 3,
+  "by_tier": {
+   "T1": 0,
+   "T2": 0,
+   "T3": 0,
+   "P": 3
+  },
+  "must_read": 0
+ },
+ "themes": [
+  "Pretraining methods",
+  "Architectures & tokenization",
+  "Scaling & efficiency",
+  "Multimodal alignment",
+  "Generalization & adaptation",
+  "Benchmarks & evaluation",
+  "Datasets",
+  "Interpretability & NeuroAI",
+  "Downstream applications",
+  "Other"
+ ],
+ "papers": [
+  {
+   "id": "arxiv:2612.07192",
+   "also_ids": null,
+   "source": "arXiv",
+   "title": "Zero-Shot Brain-to-Image Retrieval",
+   "authors": [
+    "Ester Riccardi",
+    "Benedetta Liberatori",
+    "Nicola Dall'Asen",
+    "Alix Lamouroux",
+    "Roberto Bottini",
+    "Paolo Rota"
+   ],
+   "affiliations": [
+    "SB Intuitions",
+    "University of Trento"
+   ],
+   "published": "2026-12-07",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Generalization & adaptation",
+   "secondary_theme": "Downstream applications",
+   "modality": "fMRI",
+   "novelty": 3,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Online teacher-student distillation using functional localizer (fLoc) maps as privileged training-only input, enabling zero-shot cross-subject fMRI-to-image retrieval with a DINOv3 ViT on cortical flatmaps.",
+   "strength": "Clean leave-subject-out protocol, all 8 NSD subjects, informative ablations (distillation vs fLoc vs natural-image privileged info), code released.",
+   "weakness": "Big gains over ZEBRA/BrainCoDec likely come from DINOv3 backbone; fLoc adds only ~7-8 points, ~1 point out-of-domain.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.07192",
+   "url_pdf": "https://arxiv.org/pdf/2612.07192",
+   "url_notebook": "https://arxiv.org/abs/2612.07192",
+   "code_url": "https://github.com/e-ricc/BIRD"
+  },
+  {
+   "id": "arxiv:2612.07565",
+   "also_ids": null,
+   "source": "arXiv",
+   "title": "Exact test-trial copies in motor-imagery EEG benchmarks: controlled effects on scores and decoder rankings, and a separate-run test of model selection",
+   "authors": [
+    "Ali Amini",
+    "Ali Beikmohammadi",
+    "Ali Motie Nasrabadi",
+    "Robertas Dama\\v{s}evi\\v{c}ius"
+   ],
+   "affiliations": [
+    "Kaunas University of Technology",
+    "Shahed University",
+    "Stockholm University"
+   ],
+   "published": "2026-12-07",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 4,
+   "verdict": "SKIM",
+   "whats_new": "Controlled identity-swap and split-half experiments quantifying how exact test-trial copies inflate motor-imagery EEG scores, reorder decoders, and change model selection, with a held-out-run regret test.",
+   "strength": "Meticulous causal design: exact refits, placebo controls, pre-specified forecasts, and a clean held-out-run selection test.",
+   "weakness": "Evaluates only TS+LR, EEGNet and ShallowConvNet; the key selection-cost result is statistically inconclusive.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.07565",
+   "url_pdf": "https://arxiv.org/pdf/2612.07565",
+   "url_notebook": "https://arxiv.org/abs/2612.07565",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.64898/2026.12.04.771501",
+   "also_ids": null,
+   "source": "biorxiv",
+   "title": "Human EEG Alignment in Standard and Adversarially Trained ResNets: Representational Similarity Analysis at Matched Corruption-Induced Drift",
+   "authors": [
+    "Shirian, M.",
+    "Vadaei, K."
+   ],
+   "affiliations": [
+    "University of Isfahan"
+   ],
+   "published": "2026-12-07",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Interpretability & NeuroAI",
+   "secondary_theme": "Interpretability & NeuroAI",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Matches corruption-induced representational drift between standard and adversarially trained ResNets, then measures the orthogonal component's RSA alignment with THINGS-EEG2 responses.",
+   "strength": "Careful control analyses and an honest negative, non-generalising result across all ten participants.",
+   "weakness": "Not a brain foundation model; tiny effect (ΔE=-0.005), two ResNets only, no generalisation across architectures.",
+   "read_level": "abstract only",
+   "url_abs": "https://www.biorxiv.org/content/10.64898/2026.12.04.771501v1",
+   "url_pdf": "https://www.biorxiv.org/content/10.64898/2026.12.04.771501v1.full.pdf",
+   "url_notebook": "https://www.biorxiv.org/content/10.64898/2026.12.04.771501v1",
+   "code_url": ""
+  }
+ ],
+ "summary": {
+  "headline": "This is a thin batch, and the paper most relevant to your work is about evaluation hygiene, not modeling. The motor-imagery EEG study shows that exact test-trial copies inflate scores and can reorder decoders, so any foundation-model benchmark you use or build needs a duplicate audit. The fMRI-to-image retrieval paper is a useful cross-modal reference, but its main gains look backbone-driven.",
+  "trends": [
+   {
+    "title": "Benchmark leakage can reorder model rankings",
+    "detail": "The motor-imagery paper uses controlled identity-swap and split-half experiments to show that duplicated test trials change both absolute scores and which decoder wins. This matters for any leaderboard-style comparison of brain foundation models.",
+    "paper_ids": [
+     "arxiv:2612.07565"
+    ]
+   },
+   {
+    "title": "Strict held-out protocols for generalization claims",
+    "detail": "Both papers lean on stricter splits: leave-subject-out across all 8 NSD subjects for zero-shot retrieval, and a held-out-run test for model selection in EEG. Cleaner protocols are becoming the baseline expectation.",
+    "paper_ids": [
+     "arxiv:2612.07192",
+     "arxiv:2612.07565"
+    ]
+   },
+   {
+    "title": "Stronger backbones may explain headline gains",
+    "detail": "In the brain-to-image paper, the large improvement over ZEBRA and BrainCoDec probably comes from the DINOv3 ViT. The privileged-information trick (fLoc maps used only in training) adds a smaller increment. Check which component is doing the work before borrowing a method.",
+    "paper_ids": [
+     "arxiv:2612.07192"
+    ]
+   }
+  ],
+  "highlights": [
+   {
+    "id": "arxiv:2612.07565",
+    "what": "Quantifies how exact test-trial copies in motor-imagery EEG benchmarks inflate scores, reorder decoders, and affect model selection, using exact refits, placebo controls, and a held-out-run selection test.",
+    "why": "If you pretrain on or benchmark against public EEG corpora, this is a template for a leakage audit (deduplicating trials across train/test and across runs) before reporting downstream numbers. Rankings among your baselines and your model could shift if duplicates are present.",
+    "caveat": "Only TS+LR, EEGNet and ShallowConvNet tested; the selection-cost result is statistically inconclusive."
+   },
+   {
+    "id": "arxiv:2612.07192",
+    "what": "Distills a teacher that sees functional localizer (fLoc) maps into a student that does not, enabling zero-shot cross-subject fMRI-to-image retrieval with a DINOv3 ViT on cortical flatmaps.",
+    "why": "It offers a concrete recipe for cross-subject transfer in a cross-modal setting, and the idea of training-only privileged inputs could carry over to EEG alignment, for example using subject-specific calibration signals. The leave-subject-out protocol across all 8 NSD subjects is a good evaluation model.",
+    "caveat": "fLoc adds only about 7-8 points, and about 1 point out-of-domain; DINOv3 likely drives most gains."
+   }
+  ],
+  "skip_note": "Only two papers were screened and both were marked SKIM, so there is little here on JEPA-style pretraining, HBN-EEG, or EEG-language alignment."
+ }
+}
