@@ -1,0 +1,650 @@
+{
+ "date": "2026-12-10",
+ "window": {
+  "from": "2026-12-07",
+  "to": "2026-12-10",
+  "days": 3
+ },
+ "sources": {
+  "conference_sites": "ok (21962)",
+  "arxiv_rss": "ok (759)",
+  "arxiv": "ok (18)",
+  "biorxiv": "ok (356)",
+  "openalex": "ok (381)"
+ },
+ "counts": {
+  "candidates": 26,
+  "relevant": 13,
+  "by_tier": {
+   "T1": 0,
+   "T2": 0,
+   "T3": 4,
+   "P": 9
+  },
+  "must_read": 0
+ },
+ "themes": [
+  "Pretraining methods",
+  "Architectures & tokenization",
+  "Scaling & efficiency",
+  "Multimodal alignment",
+  "Generalization & adaptation",
+  "Benchmarks & evaluation",
+  "Datasets",
+  "Interpretability & NeuroAI",
+  "Downstream applications",
+  "Other"
+ ],
+ "papers": [
+  {
+   "id": "doi:10.64898/2026.12.02.770826",
+   "also_ids": [],
+   "source": "biorxiv",
+   "title": "The CNeuroMod Dataset: Intensive Neuroimaging Across Diverse Tasks to Build Omnimodal Models of Individual Brains and Behaviour",
+   "authors": [
+    "Boyle, J. A.",
+    "Pinsard, B.",
+    "St-Laurent, M.",
+    "Aggarwal, H.",
+    "Bashivan, P.",
+    "Bilgin, I. P.",
+    "Bore, A.",
+    "Borghesani, V.",
+    "Brambati, S. M.",
+    "Cohen-Adad, J.",
+    "Cyr, A.",
+    "Dessureault, E.",
+    "DuPre, E.",
+    "Farrugia, N.",
+    "Fortier, E.",
+    "Freteault, M.",
+    "Fuente, A.",
+    "Gifford, A. T.",
+    "Harel, Y.",
+    "Hebart, M. N.",
+    "Ito, T.",
+    "Jerbi, K.",
+    "Lei, X.",
+    "Lespinasse, F.",
+    "Paugam, F.",
+    "Picard, M.-E.",
+    "Ponce, A. F.",
+    "Pourrahimi, M.",
+    "Rainville, P.",
+    "Sainath, P.",
+    "Seeliger, K.",
+    "Thirion, B.",
+    "Toneva, M.",
+    "Wehbe, L.",
+    "Bellec, L."
+   ],
+   "affiliations": [
+    "Alliance for Safe Kids",
+    "CEA Paris-Saclay",
+    "CRIUGM, Montréal",
+    "Centre Inria de Saclay",
+    "Commissariat à l'Énergie Atomique et aux Énergies Alternatives",
+    "Concordia University",
+    "Department of Psychology, Université de Montréal, Montréal, Canada; Centre de Recherche de l'Institut Universitaire de Gériatrie de Montréal (CRIUGM), Montréal,",
+    "Freie Universität Berlin",
+    "IBM (United States)",
+    "IBM Research",
+    "IMT Atlantique",
+    "Inria/CEA Paris-Saclay",
+    "Institut Universitaire de Gériatrie de Montréal",
+    "Institut national de recherche en sciences et technologies du numérique",
+    "Justus-Liebig-Universität Gießen",
+    "Max Planck Institute for Human Cognitive and Brain Sciences",
+    "Max Planck Institute for Software Systems",
+    "McGill University",
+    "Mila",
+    "Mila - Quebec Artificial Intelligence Institute",
+    "Polytechnique Montréal",
+    "Stanford University",
+    "TU Berlin",
+    "University of Geneva",
+    "Université Paris-Saclay",
+    "Université de Montréal"
+   ],
+   "published": "2026-12-08",
+   "venue": "bioRxiv (Cold Spring Harbor Laboratory)",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Datasets",
+   "secondary_theme": "Benchmarks & evaluation",
+   "modality": "fMRI",
+   "novelty": 3,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Data descriptor for CNeuroMod: 6 participants with ~183 h fMRI each across 23 datasets (movies, stories, games, taskscapes, localizers), with physiology, eye tracking and DataLad releases.",
+   "strength": "Unmatched per-subject fMRI depth and cognitive breadth, openly released with derivatives, QC, and Algonauts held-out sets.",
+   "weakness": "Only six subjects and no model benchmarks; quality checks are descriptive, and several datasets are still alpha or unreleased.",
+   "read_level": "full text",
+   "url_abs": "https://www.biorxiv.org/content/10.64898/2026.12.02.770826v1",
+   "url_pdf": "https://www.biorxiv.org/content/10.64898/2026.12.02.770826v1.full.pdf",
+   "url_notebook": "https://www.biorxiv.org/content/10.64898/2026.12.02.770826v1",
+   "code_url": "https://github.com/courtois-neuromod/task_stimuli; docs.cneuromod.ca"
+  },
+  {
+   "id": "doi:10.21203/rs.3.rs-11999553/v1",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "A systematic review of language prior and EEG signal influence in text pretrained models",
+   "authors": [
+    "Zhikai Yu",
+    "Changming Wang"
+   ],
+   "affiliations": [
+    "Capital Medical University",
+    "University College London"
+   ],
+   "published": "2026-12-08",
+   "venue": "Research Square",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Downstream applications",
+   "modality": "EEG",
+   "novelty": 3,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "First quantitative systematic review of null-control reporting (noise, shuffled, LLM-only) and LLM-versus-non-LLM baseline gains across 235 text-pretrained-LLM-on-EEG studies; proposes four reporting practices.",
+   "strength": "Directly measures how rarely null controls are reported (25.5%), with sensitivity analyses and PRISMA-style methods.",
+   "weakness": "LLM-extracted data checked by one author from quotes only; O2 has n=16, uncorrected for chance.",
+   "read_level": "full text",
+   "url_abs": "https://doi.org/10.21203/rs.3.rs-11999553/v1",
+   "url_pdf": "https://www.researchsquare.com/article/rs-11999553/v1.pdf",
+   "url_notebook": "https://doi.org/10.21203/rs.3.rs-11999553/v1",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.5281/zenodo.24972211",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "Null-Calibrated Cycle Consistency of Cross-Human and Brain–AI Representation Alignment and Few-Shot Inductive Calibration",
+   "authors": [
+    "Jouni Helminen"
+   ],
+   "affiliations": [
+    "Independent Researcher"
+   ],
+   "published": "2026-12-08",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Generalization & adaptation",
+   "secondary_theme": "Interpretability & NeuroAI",
+   "modality": "multi",
+   "novelty": 3,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Derives finite-sample bias of Procrustes three-subject loop traces, adds permutation-null calibration (excess holonomy), and tests inductive few-shot Wasserstein-Procrustes alignment across 37 subjects in four datasets.",
+   "strength": "Analytic null-bias proof with permutation calibration; multiple datasets, BH correction, reproducible verification scripts released.",
+   "weakness": "Not a foundation model; small cohorts, tiny gains (+0.8-1 pp EEG), independent author, AI-drafted, no FM baselines.",
+   "read_level": "abstract only",
+   "url_abs": "https://doi.org/10.5281/zenodo.24972211",
+   "url_pdf": "",
+   "url_notebook": "https://doi.org/10.5281/zenodo.24972211",
+   "code_url": "https://doi.org/10.5281/zenodo.24972212"
+  },
+  {
+   "id": "doi:10.20944/preprints202612.0801.v1",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "From Sleep Regulation to Learned Representations: A Critical Review of Sleep Dynamics and Foundation Models",
+   "authors": [
+    "Chi Hang Tse"
+   ],
+   "affiliations": [],
+   "published": "2026-12-08",
+   "venue": "Preprints.org",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Interpretability & NeuroAI",
+   "secondary_theme": "Benchmarks & evaluation",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Review linking sleep regulation models (homeostatic/circadian, circuit, EEG-generating) to PSG foundation-model embeddings, proposing an observer framing and a claim-to-falsifiable-test validation framework.",
+   "strength": "Useful conceptual framing of when embeddings count as measurements of regulation, not scoring artifacts.",
+   "weakness": "Review only; no benchmarks or experiments, so the proposed validation framework is untested.",
+   "read_level": "abstract only",
+   "url_abs": "https://doi.org/10.20944/preprints202612.0801.v1",
+   "url_pdf": "",
+   "url_notebook": "https://doi.org/10.20944/preprints202612.0801.v1",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.12572",
+   "also_ids": [
+    "openalex:W7248880493"
+   ],
+   "source": "arXiv",
+   "title": "From Generalization to Adaptation: Rolling-Origin Subject-Specific Continual Learning for EEG Foundation Models",
+   "authors": [
+    "Baijia Yu",
+    "Kanglei Zhou",
+    "Dongyang Li",
+    "Liyuan Wang"
+   ],
+   "affiliations": [
+    "Tsinghua University",
+    "University of Electronic Science and Technology of China"
+   ],
+   "published": "2026-12-09",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Generalization & adaptation",
+   "secondary_theme": "Benchmarks & evaluation",
+   "modality": "EEG",
+   "novelty": 3,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Rolling-origin chronological benchmark for continual within-subject EEG adaptation, plus ROSA: per-block LoRA slots, Gaussian-statistics head consolidation, and task-free soft routing on a frozen ReVE backbone.",
+   "strength": "Causal chronological protocol with many CL baselines, ablations, bootstrap CI, five seeds, and non-CL comparisons.",
+   "weakness": "Only three datasets (≈10 subjects each, screened subsets), a single ReVE backbone, and modest gains with weak significance.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.12572",
+   "url_pdf": "https://arxiv.org/pdf/2612.12572",
+   "url_notebook": "https://arxiv.org/abs/2612.12572",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.12155",
+   "also_ids": [
+    "openalex:W7248879569"
+   ],
+   "source": "arXiv",
+   "title": "The Algonauts Project 2027 Challenge: How the Human Brain Makes Sense of Video Games",
+   "authors": [
+    "Domenic Bersch",
+    "Alessandro T. Gifford",
+    "Marie St-Laurent",
+    "Yann Harel",
+    "Basile Pinsard",
+    "Julie Boyle",
+    "Cl\\'eo Lam",
+    "Hugo Delhaye",
+    "Aude Oliva",
+    "Lune Bellec",
+    "Gemma Roig",
+    "Radoslaw M. Cichy"
+   ],
+   "affiliations": [
+    "Boston College",
+    "CRIUGM, Montréal",
+    "Freie Universität Berlin",
+    "Goethe University Frankfurt",
+    "Institut Universitaire de Gériatrie de Montréal",
+    "MIT CSAIL",
+    "MIT Computer Science and Artificial Intelligence Laboratory",
+    "Massachusetts Institute of Technology",
+    "Université de Montréal"
+   ],
+   "published": "2026-12-09",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Datasets",
+   "modality": "fMRI",
+   "novelty": 3,
+   "rigor": 2,
+   "verdict": "SKIM",
+   "whats_new": "Algonauts 2027 challenge: fMRI encoding during active video gameplay (190+ h, 5 subjects) with controller actions, game events, and OOD-game testing; ridge baseline.",
+   "strength": "Large dense within-subject fMRI gameplay dataset with hidden-label ID/OOD leaderboards and actions/events annotations.",
+   "weakness": "Announcement only: single ridge baseline, no results, no foundation-model baselines, OOD games undisclosed.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.12155",
+   "url_pdf": "https://arxiv.org/pdf/2612.12155",
+   "url_notebook": "https://arxiv.org/abs/2612.12155",
+   "code_url": "https://algonautsproject.com/2027/"
+  },
+  {
+   "id": "arxiv:2612.12440",
+   "also_ids": [
+    "openalex:W7248880583"
+   ],
+   "source": "arXiv",
+   "title": "Unified Neural Population Tokenization for Generalizable Decoding Across Recording Conditions",
+   "authors": [
+    "Ningling Ge",
+    "Sicheng Dai",
+    "Ziyi Wang",
+    "Yu Zhu",
+    "Shan Yu"
+   ],
+   "affiliations": [
+    "Beijing Academy of Artificial Intelligence",
+    "Chinese Academy of Sciences",
+    "Institute of Automation",
+    "Institute of Automation, Chinese Academy of Sciences",
+    "Shanghai Artificial Intelligence Laboratory",
+    "State Key Laboratory of Brain Cognition and Brain-inspired Intelligence Technology",
+    "University of Chinese Academy of Sciences"
+   ],
+   "published": "2026-12-09",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Architectures & tokenization",
+   "secondary_theme": "Generalization & adaptation",
+   "modality": "spikes",
+   "novelty": 3,
+   "rigor": 2,
+   "verdict": "SKIM",
+   "whats_new": "A session-, subject- and unit-parameter-free spike tokenizer (shared per-neuron temporal CNN, mean-pooling over neurons, VAE bottleneck, behavior loss) plugged into NDT2/NEDS for zero-shot cross-session decoding.",
+   "strength": "Clean controlled swap of only the tokenizer; strict held-out session/subject splits; 5 seeds; SPINT comparison.",
+   "weakness": "Zero-shot baselines are strawmen (untrained session read-ins), the UT tokenizer is trained with behavior labels, and the data is a single dataset with modest R² (0.31).",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.12440",
+   "url_pdf": "https://arxiv.org/pdf/2612.12440",
+   "url_notebook": "https://arxiv.org/abs/2612.12440",
+   "code_url": "https://github.com/NinglingGe/Unified-Neural-Population-Tokenization-for-Generalizable-Decoding-Across-Recording-Conditions"
+  },
+  {
+   "id": "arxiv:2612.12584",
+   "also_ids": [
+    "openalex:W7248879646"
+   ],
+   "source": "arXiv",
+   "title": "Beyond Reconstruction Error: Evaluating Missing-Channel EEG Recovery by Prediction Preservation in Brain-Computer Interfaces",
+   "authors": [
+    "Jiwoon Lee",
+    "Youngshin Kang",
+    "Junghwan Lee",
+    "Syed Bahauddin Alam",
+    "Cheolsoo Park"
+   ],
+   "affiliations": [
+    "Kwangwoon University",
+    "Kwangwoon University, Seoul",
+    "National Center for Supercomputing Applications",
+    "University of Illinois Urbana-Champaign",
+    "University of Illinois Urbana-Champaign (NPRE; NCSA)"
+   ],
+   "published": "2026-12-09",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Downstream applications",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 3,
+   "verdict": "SKIP",
+   "whats_new": "Evaluation study showing missing-channel EEG reconstruction rankings differ by MAE, covariance distance, and prediction-change rate, and that no selection criterion transfers consistently to held-out participants.",
+   "strength": "Careful held-out-participant selection design, transparent reporting of audits, limitations, and sensitivity analyses; code and checkpoints released.",
+   "weakness": "Small, narrow study (two MI datasets, tiny models); inconsistent, mostly null conclusions; fragile prediction-change selection with unstable folds.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.12584",
+   "url_pdf": "https://arxiv.org/pdf/2612.12584",
+   "url_notebook": "https://arxiv.org/abs/2612.12584",
+   "code_url": "https://github.com/jiwoonl/eeg-reconstruction-benchmark"
+  },
+  {
+   "id": "arxiv:2612.12650",
+   "also_ids": [
+    "openalex:W7248880041"
+   ],
+   "source": "arXiv",
+   "title": "HiFuse: A Hierarchical Visual Fusion Framework for Unified EEG Visual Decoding",
+   "authors": [
+    "Wenjiang Zhang",
+    "Chen Zhang",
+    "Huimin Zhao",
+    "Suyu Zhong"
+   ],
+   "affiliations": [
+    "Beijing University of Posts and Telecommunications",
+    "Queen Mary School Hainan, Beijing University of Posts and Telecommunications"
+   ],
+   "published": "2026-12-09",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Downstream applications",
+   "secondary_theme": "Multimodal alignment",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Hierarchical fusion of visual priors, layers, and vision models (InternViT-6B, EVA-02-E) as the EEG contrastive-alignment target, with score-level model fusion and per-branch auxiliary loss; one aligned embedding serves retrieval, classification, and reconstruction.",
+   "strength": "Thorough ablations and five-seed variance; large SOTA gains over recent EEG–image retrieval methods on THINGS-EEG.",
+   "weakness": "Gains likely come from adding two huge frozen vision models; no EEG foundation-model baselines; no pretraining; narrow datasets.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.12650",
+   "url_pdf": "https://arxiv.org/pdf/2612.12650",
+   "url_notebook": "https://arxiv.org/abs/2612.12650",
+   "code_url": "https://github.com/feroooooo/HiFuse"
+  },
+  {
+   "id": "arxiv:2612.12339",
+   "also_ids": [
+    "openalex:W7248879793"
+   ],
+   "source": "arXiv",
+   "title": "Rewiring Brain-to-Vision Mapping: Hierarchical Embedding Alignment for Brain Decoding",
+   "authors": [
+    "Xiang Gao",
+    "Hui Tian",
+    "Yanming Zhu",
+    "Xuefei Yin",
+    "Alan Wee-Chung Liew"
+   ],
+   "affiliations": [
+    "Griffith University",
+    "School of Information and Communication Technology, Griffith University, Southport, QLD, Australia"
+   ],
+   "published": "2026-12-09",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Downstream applications",
+   "secondary_theme": "Architectures & tokenization",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Three CLIP contrastive losses aligning EEG with multi-level OpenCLIP RN50 features, with Gaussian ERP temporal weighting and ChebyNet spatial/temporal graph encoders on THINGS-EEG.",
+   "strength": "Clear gains in intra-subject THINGS-EEG retrieval, with ablations and a complexity comparison.",
+   "weakness": "Single seed, no variance or tests; hand-set Gaussian windows; hyperparameters (K, μ, σ) picked on test-set metrics; no foundation-model baselines.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.12339",
+   "url_pdf": "https://arxiv.org/pdf/2612.12339",
+   "url_notebook": "https://arxiv.org/abs/2612.12339",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.64898/2026.12.06.771692",
+   "also_ids": null,
+   "source": "biorxiv",
+   "title": "Mid-level visual statistics, not semantic embeddings,are the right target for EEG image retrieval.",
+   "authors": [
+    "Delgado, J. F.",
+    "Moffat, G.",
+    "McConaghy, T."
+   ],
+   "affiliations": [
+    "Xtropi PTE LTD",
+    "Xtropi PTE. LTD."
+   ],
+   "published": "2026-12-09",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Downstream applications",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Controlled comparison of ten image-feature targets for EEG-to-image retrieval; hand-crafted mid-level statistics beat CLIP; multi-positive InfoNCE trained on single trials.",
+   "strength": "Clean fixed-pipeline comparison of targets, replicated across two datasets and 30 participants with a consistent ordering.",
+   "weakness": "Hand-crafted features likely exploit low-level image confounds in THINGS; no ablation of loss; single seed; no semantic-leakage check.",
+   "read_level": "full text",
+   "url_abs": "https://www.biorxiv.org/content/10.64898/2026.12.06.771692v1",
+   "url_pdf": "https://www.biorxiv.org/content/10.64898/2026.12.06.771692v1.full.pdf",
+   "url_notebook": "https://www.biorxiv.org/content/10.64898/2026.12.06.771692v1",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.64898/2026.12.02.770162",
+   "also_ids": null,
+   "source": "biorxiv",
+   "title": "A Calibrated Causal Audit of Sparse Autoencoder Features in EEG Decoders",
+   "authors": [
+    "Chen, C.",
+    "Li, X."
+   ],
+   "affiliations": [
+    "Guangdong Industry Polytechnic University",
+    "Shunde Polytechnic University"
+   ],
+   "published": "2026-12-08",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Interpretability & NeuroAI",
+   "secondary_theme": "Benchmarks & evaluation",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Audit of per-subject TopK SAE atoms in a shallow CNN EEG decoder: semantic labels don't predict ablation effect, while a first-order gradient score does.",
+   "strength": "Honest, pre-registered gates with known-answer calibration and reported failures; clear negative finding on atom reproducibility.",
+   "weakness": "Tiny shallow-CNN setup; first-order score matching local ablation is near-tautological; no foundation models tested.",
+   "read_level": "full text",
+   "url_abs": "https://www.biorxiv.org/content/10.64898/2026.12.02.770162v1",
+   "url_pdf": "https://www.biorxiv.org/content/10.64898/2026.12.02.770162v1.full.pdf",
+   "url_notebook": "https://www.biorxiv.org/content/10.64898/2026.12.02.770162v1",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.10250",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "Differentiable Quantum Architecture Search with Quantum Transfer Learning for Brain Foundation Model",
+   "authors": [
+    "Junghoon Park",
+    "Taeyang Lee",
+    "Kyumin Lee",
+    "Anna Jung",
+    "YeongHyeon Park",
+    "Jiook Cha"
+   ],
+   "affiliations": [
+    "Seoul National University",
+    "Sungkyunkwan University"
+   ],
+   "published": "2026-12-07",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Architectures & tokenization",
+   "secondary_theme": "Downstream applications",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Extends Q-DIVER by nesting DiffQAS in Optuna, fixing the top circuit, and evaluating on three EEG datasets with a quantum transformer head on DIVER-1.",
+   "strength": "Unusually candid limitations; same-backbone MLP control isolates head effect; repeated runs with std reported.",
+   "weakness": "Quantum head loses to MLP on 2/3 datasets; DiffQAS weights near-uniform; no parameter-matched classical control; simulation only.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.10250",
+   "url_pdf": "https://arxiv.org/pdf/2612.10250",
+   "url_notebook": "https://arxiv.org/abs/2612.10250",
+   "code_url": ""
+  }
+ ],
+ "summary": {
+  "headline": "The most useful paper for you this week is a systematic review of 235 studies on text-pretrained LLMs applied to EEG. It finds that only 25.5% report null controls such as noise or shuffled inputs, so many published gains may reflect the language prior rather than neural signal. The rest of the batch is mostly data resources and small incremental methods, and none of it tests EEG foundation models at scale.",
+  "trends": [
+   {
+    "title": "Null controls are the benchmarking gap",
+    "detail": "The review quantifies how rarely EEG-to-text work reports noise or shuffled baselines, and the Procrustes alignment paper builds permutation-null calibration into its metric. Both argue that alignment and decoding scores need chance-corrected reporting, which is directly relevant to cross-modal EEG evaluation.",
+    "paper_ids": [
+     "doi:10.21203/rs.3.rs-11999553/v1",
+     "doi:10.5281/zenodo.24972211"
+    ]
+   },
+   {
+    "title": "Dense per-subject fMRI resources keep growing",
+    "detail": "CNeuroMod (~183 h per subject across 23 datasets) and Algonauts 2027 (190+ h of gameplay) offer deep within-subject data with held-out or OOD splits. They are fMRI-only and small in subject count (5-6), so they are most useful as alignment targets or for studying individual differences, not for EEG pretraining.",
+    "paper_ids": [
+     "doi:10.64898/2026.12.02.770826",
+     "arxiv:2612.12155"
+    ]
+   },
+   {
+    "title": "Adaptation and tokenization for foundation models",
+    "detail": "ROSA tackles continual within-subject adaptation on a frozen EEG backbone, and the unified spike tokenizer removes session/subject-specific parameters for zero-shot transfer. Both address how to make pretrained brain models usable across sessions and subjects, but the evidence is thin: small cohorts, one backbone or dataset, modest gains.",
+    "paper_ids": [
+     "arxiv:2612.12572",
+     "arxiv:2612.12440"
+    ]
+   }
+  ],
+  "highlights": [
+   {
+    "id": "doi:10.21203/rs.3.rs-11999553/v1",
+    "what": "A PRISMA-style review of 235 studies using text-pretrained LLMs on EEG, measuring how often null controls (noise, shuffled, LLM-only) are reported and how much LLM baselines actually add.",
+    "why": "If you benchmark EEG foundation models or do EEG-language alignment, this gives you a concrete checklist of controls and a number (25.5% reporting) to motivate stricter evaluation. Its four proposed reporting practices could be adopted directly in your benchmark protocols.",
+    "caveat": "Data extraction was LLM-assisted and checked by one author from quotes; one analysis has n=16."
+   },
+   {
+    "id": "arxiv:2612.12572",
+    "what": "Introduces a rolling-origin chronological benchmark for continual subject-specific EEG adaptation, and ROSA, which uses per-block LoRA slots, Gaussian head consolidation and soft routing on a frozen ReVE backbone.",
+    "why": "The chronological protocol avoids leakage across time within a subject, which matters for BCI and clinical deployment of foundation models. It is also a template for evaluating adaptation beyond random splits.",
+    "caveat": "Three small datasets (~10 subjects each), one backbone, modest gains with weak significance."
+   },
+   {
+    "id": "doi:10.5281/zenodo.24972211",
+    "what": "Derives the finite-sample bias of Procrustes loop-consistency measures, adds a permutation-null correction (excess holonomy), and tests few-shot Wasserstein-Procrustes alignment across 37 subjects.",
+    "why": "The null-calibration idea carries over to cross-subject and brain-AI representation alignment metrics, which you will need when comparing EEG embeddings with fMRI, vision or language models.",
+    "caveat": "Independent, AI-drafted work on small cohorts; EEG gains are ~1 pp and no foundation-model baselines."
+   },
+   {
+    "id": "doi:10.64898/2026.12.02.770826",
+    "what": "Data descriptor for CNeuroMod: six participants with ~183 h of fMRI each across 23 datasets, plus physiology and eye tracking, released via DataLad with Algonauts held-out sets.",
+    "why": "It is a candidate fMRI side for EEG-fMRI alignment work and a model of how to release deep individual-level data. Reading it also shows what dense per-subject sampling can support that HBN-style breadth cannot.",
+    "caveat": "Only six subjects, no model benchmarks, and several datasets are still alpha or unreleased."
+   },
+   {
+    "id": "arxiv:2612.12650",
+    "what": "HiFuse aligns EEG to hierarchically fused features from very large frozen vision models (InternViT-6B, EVA-02-E), serving retrieval, classification and reconstruction from one embedding, with large gains on THINGS-EEG.",
+    "why": "It is a useful reference for the strength of vision-side targets in EEG-image alignment, and a reminder to separate target-model scaling from EEG encoder quality when comparing methods.",
+    "caveat": "Gains probably come from the huge frozen vision models; no pretraining or foundation-model baselines."
+   }
+  ],
+  "skip_note": "Most papers here are small-scale and lack foundation-model baselines; the Algonauts 2027 announcement has no results yet and the spike tokenizer paper concerns invasive data with weak baselines, so both are lower priority."
+ }
+}
