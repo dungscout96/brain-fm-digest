@@ -1,0 +1,511 @@
+{
+ "date": "2026-12-11",
+ "window": {
+  "from": "2026-12-08",
+  "to": "2026-12-11",
+  "days": 3
+ },
+ "sources": {
+  "conference_sites": "ok (21962)",
+  "arxiv_rss": "ok (653)",
+  "arxiv": "ok (23)",
+  "biorxiv": "ok (371)",
+  "openalex": "ok (350)"
+ },
+ "counts": {
+  "candidates": 30,
+  "relevant": 11,
+  "by_tier": {
+   "T1": 0,
+   "T2": 0,
+   "T3": 5,
+   "P": 6
+  },
+  "must_read": 1
+ },
+ "themes": [
+  "Pretraining methods",
+  "Architectures & tokenization",
+  "Scaling & efficiency",
+  "Multimodal alignment",
+  "Generalization & adaptation",
+  "Benchmarks & evaluation",
+  "Datasets",
+  "Interpretability & NeuroAI",
+  "Downstream applications",
+  "Other"
+ ],
+ "papers": [
+  {
+   "id": "arxiv:2612.17289",
+   "also_ids": [],
+   "source": "arXiv",
+   "title": "In Silico Analysis of Visual Property Representations Across Cortical Regions and Representational Metrics",
+   "authors": [
+    "Navve Wasserman",
+    "Colin Conwell"
+   ],
+   "affiliations": [
+    "After Thought",
+    "MIT CSAIL",
+    "Weizmann Institute of Science"
+   ],
+   "published": "2026-12-11",
+   "venue": "",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Interpretability & NeuroAI",
+   "secondary_theme": "Downstream applications",
+   "modality": "fMRI",
+   "novelty": 3,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "In silico pipeline combining generative face-image edits with image-to-fMRI encoders to compare five representation metrics across eight visual ROIs.",
+   "strength": "Careful statistics (permutation, bootstrap, FDR) and held-out identity splits across 9 participants, 2 datasets.",
+   "weakness": "All results come from encoder predictions, with no in-vivo validation; 'representation' findings may reflect encoder biases.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.17289",
+   "url_pdf": "https://arxiv.org/pdf/2612.17289",
+   "url_notebook": "https://arxiv.org/abs/2612.17289",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.5281/zenodo.24963020",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "The Brain Knows Where to Look: Brain-to-Image Retrieval through Adaptive Visual Evidence",
+   "authors": [
+    "Yongqi Zhou",
+    "Hao Deng",
+    "Xueyan Lyu",
+    "Wenzhuo Wang",
+    "Yimin Chen",
+    "Hongfei Zou",
+    "Jiaju Zhu",
+    "Lin Wang"
+   ],
+   "affiliations": [
+    "Chinese Academy of Sciences",
+    "Shenzhen Institutes of Advanced Technology",
+    "Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences"
+   ],
+   "published": "2026-12-08",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Downstream applications",
+   "secondary_theme": "Multimodal alignment",
+   "modality": "multi",
+   "novelty": 2,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Trainable residual conv bottleneck over frozen InternViT-6B layer-24 spatial features before pooling, plus MMD alignment and ridge-based gallery refinement, for THINGS EEG/MEG image retrieval.",
+   "strength": "Large SOTA gains on THINGS-EEG/MEG; multi-seed ablations; leave-one-subject-out evaluation included.",
+   "weakness": "Gains may stem from the much larger InternViT-6B backbone, not the method; baselines use weaker encoders.",
+   "read_level": "full text",
+   "url_abs": "https://doi.org/10.5281/zenodo.24963020",
+   "url_pdf": "https://zenodo.org/records/24963021/files/BRAVE_Preprint.pdf",
+   "url_notebook": "https://doi.org/10.5281/zenodo.24963020",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.5281/zenodo.24974197",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "Adaptive Learning in Implantable Brain–Computer Interfaces: Closed-Loop Neural Decoding, Decoder Recalibration, and In-Silico Validation Using Publicly Available Neural Data",
+   "authors": [
+    "Laszlo Pokorny Dr. Laszlo Pokorny"
+   ],
+   "affiliations": [
+    "ICL Institute of Applied Sciences, New Jersey, USA",
+    "Kean University",
+    "New Jersey City University",
+    "Rutgers, The State University of New Jersey"
+   ],
+   "published": "2026-12-08",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Generalization & adaptation",
+   "modality": "multi",
+   "novelty": 2,
+   "rigor": 3,
+   "verdict": "SKIP",
+   "whats_new": "Preregistered secondary-data comparison of drift, decoder architectures and alignment methods on public intracortical/EEG data, plus a synthetic closed-loop stimulation simulation. No new method.",
+   "strength": "Chronological splits, preregistration, multiple-comparison correction, transparent audit of deviations and failures.",
+   "weakness": "Single-author dissertation; no brain FM baselines, small compact decoders, synthetic-only RQ4, partial datasets, no clear code release.",
+   "read_level": "full text",
+   "url_abs": "https://doi.org/10.5281/zenodo.24974197",
+   "url_pdf": "https://zenodo.org/records/24974198/files/Aligning%20Drifting%20Neural%20Signals%20Decoder%20Stability%20Recalibration%20and%20In-Silico%20Closed-Loop%20Evaluation%20for%20Implantable%20Brain%E2%80%93Computer%20Interfaces%20Using%20Public%20Data.pdf",
+   "url_notebook": "https://doi.org/10.5281/zenodo.24974197",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.5281/zenodo.25024387",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "Imaging-Guided Channel Selection with a Frozen Intracranial Foundation Model: A Pre-Registered Retrospective Test of BNS Atlas 3.2.0 with DIVER-1",
+   "authors": [
+    "Michael Bono"
+   ],
+   "affiliations": [
+    "Bono Neural Systems LLC"
+   ],
+   "published": "2026-12-09",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Downstream applications",
+   "secondary_theme": "Generalization & adaptation",
+   "modality": "iEEG/ECoG",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Pre-registered retrospective test of imaging-guided electrode selection (proprietary BNS Atlas) using frozen DIVER-1 features for speech/music decoding in 18 iEEG patients.",
+   "strength": "Pre-registered, sign-flip tests with Holm correction, negative controls, and candid reporting of null results versus the variance baseline.",
+   "weakness": "Single dataset, 14 patients, passive task, author had previously analyzed the data; modest gains, no edge over label-free baseline.",
+   "read_level": "abstract only",
+   "url_abs": "https://doi.org/10.5281/zenodo.25024387",
+   "url_pdf": "",
+   "url_notebook": "https://doi.org/10.5281/zenodo.25024387",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.5281/zenodo.25025151",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "Anatomical Guidance for Speech-Envelope Decoding with a Frozen Neural Foundation Model: A Pre-Registered Retrospective Test of BNS Atlas 3.3.0",
+   "authors": [
+    "Michael Bono"
+   ],
+   "affiliations": [
+    "Bono Neural Systems LLC"
+   ],
+   "published": "2026-12-09",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Downstream applications",
+   "secondary_theme": "Generalization & adaptation",
+   "modality": "iEEG/ECoG",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Retrospective test of a proprietary anatomical-guidance software layer for speech-envelope decoding from sEEG, with and without a frozen foundation model (DIVER-1), on ten patients.",
+   "strength": "Honest pre-registration, multiple-comparison correction, displacement controls, and candid reporting of null foundation-model effect.",
+   "weakness": "Ten patients, one dataset, tiny gains (+0.03), proprietary tool, and the foundation model contributes nothing.",
+   "read_level": "abstract only",
+   "url_abs": "https://doi.org/10.5281/zenodo.25025151",
+   "url_pdf": "",
+   "url_notebook": "https://doi.org/10.5281/zenodo.25025151",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.16910",
+   "also_ids": [],
+   "source": "arXiv",
+   "title": "How much EEG is in an EEG foundation model? A first-principles measure of what pretraining learns",
+   "authors": [
+    "Jeet Bandhu Lahiri",
+    "Siddharth Panwar"
+   ],
+   "affiliations": [
+    "Indian Institute of Technology Mandi, India",
+    "Mannas"
+   ],
+   "published": "2026-12-11",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Interpretability & NeuroAI",
+   "modality": "EEG",
+   "novelty": 4,
+   "rigor": 4,
+   "verdict": "MUST-READ",
+   "whats_new": "η: a label-free ABX discriminability index on frozen EEG foundation models, using controlled minimal pairs (state, IED, location) in physiological units with random-init twins; pre-registered validation on 15 models.",
+   "strength": "Pre-registered, held-out and external validation across 15 FMs with twins; reveals pretraining learns state, not discharges, and location is lost to pooling.",
+   "weakness": "Small n (14 models, 12-16 patients per half); authors' own Mannas models rank top; cross-subject kNN not predicted.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.16910",
+   "url_pdf": "https://arxiv.org/pdf/2612.16910",
+   "url_notebook": "https://arxiv.org/abs/2612.16910",
+   "code_url": "https://github.com/jeetblahiri/eeg-ness-eta"
+  },
+  {
+   "id": "doi:10.64898/2026.12.07.772147",
+   "also_ids": null,
+   "source": "biorxiv",
+   "title": "PILOT: Calibration-free online SSVEP decoding at unseen frequencies with population stimulus priors",
+   "authors": [
+    "Hu, J.",
+    "Li, J.",
+    "Xie, P.",
+    "Wang, S.",
+    "Liu, M.",
+    "Jiang, G."
+   ],
+   "affiliations": [
+    "Hebei Key Laboratory of Intelligent Rehabilitation and Neuroregulation, Yanshan University",
+    "Key Laboratory of Intelligent Control and Neural Information Processing, Ministry of Education, Yanshan University",
+    "School of Electrical Engineering, Yanshan University, Qinhuangdao, China",
+    "Yanshan University, Qinhuangdao 066004, China"
+   ],
+   "published": "2026-12-10",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Downstream applications",
+   "secondary_theme": "Generalization & adaptation",
+   "modality": "EEG",
+   "novelty": 3,
+   "rigor": 4,
+   "verdict": "SKIM",
+   "whats_new": "Defines doubly-unseen online SSVEP decoding and proposes PILOT, a population impulse-response prior that supplies pseudo-labels and fused scores to online-adaptive hosts for unseen frequencies.",
+   "strength": "Careful causal protocol, five datasets (317 subjects), subject-level splits, thorough ablations, paired tests, ten presentation orders.",
+   "weakness": "Not a foundation model; baselines are classical SSVEP methods, no brain FMs; gains are weak on some datasets.",
+   "read_level": "full text",
+   "url_abs": "https://www.biorxiv.org/content/10.64898/2026.12.07.772147v1",
+   "url_pdf": "https://www.biorxiv.org/content/10.64898/2026.12.07.772147v1.full.pdf",
+   "url_notebook": "https://www.biorxiv.org/content/10.64898/2026.12.07.772147v1",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.31234/b3bu5_v1",
+   "also_ids": [
+    "doi:10.31234/b3bu5"
+   ],
+   "source": "OpenAlex",
+   "title": "Do EEG Foundation Models Find Personality in Resting Brain Activity? A Preregistered Test Against Age and Sex in Two Datasets",
+   "authors": [
+    "Takashi Nakao",
+    "Junya Hashimoto",
+    "Ryota Kobayashi",
+    "Jianhong Zhu",
+    "Shiho Kashihara",
+    "Tatsuru Honda",
+    "Kazuki Yamamoto"
+   ],
+   "affiliations": [
+    "Fukuoka Prefectural University",
+    "Fukuoka University",
+    "Hiroshima University"
+   ],
+   "published": "2026-12-09",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Downstream applications",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 4,
+   "verdict": "SKIM",
+   "whats_new": "Preregistered negative result: REVE foundation-model embeddings and conventional EEG features fail to predict Big Five personality beyond an age-and-sex baseline in two datasets.",
+   "strength": "Preregistered, two independent datasets, age/sex baseline, permutation tests, sensitivity analyses, CIs bounding effect sizes.",
+   "weakness": "Tests only one foundation model (REVE) with linear elastic-net; no other FMs; abstract-only review.",
+   "read_level": "abstract only",
+   "url_abs": "https://doi.org/10.31234/b3bu5_v1",
+   "url_pdf": "",
+   "url_notebook": "https://doi.org/10.31234/b3bu5_v1",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.16287",
+   "also_ids": [],
+   "source": "arXiv",
+   "title": "Shared Vision, Simple Decoding: A Strong Brain-to-Image Baseline",
+   "authors": [
+    "Yimeng Zhang",
+    "Jian Wang",
+    "Bing Zhao",
+    "Yan Cui",
+    "Jianqiang Huang"
+   ],
+   "affiliations": [
+    "Computer Network Information Center, Chinese Academy of Sciences",
+    "Hangzhou Institute for Advanced Study, UCAS",
+    "NIO (Autonomous Driving Development)",
+    "University of Chinese Academy of Sciences"
+   ],
+   "published": "2026-12-11",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Downstream applications",
+   "secondary_theme": "Architectures & tokenization",
+   "modality": "multi",
+   "novelty": 2,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Frozen CLIP RN50 four-stage features as shared targets for EEG/MEG retrieval (joint contrastive on averaged stage similarities) and reconstruction (query bridge + linear VAE latent into SDXL-Turbo).",
+   "strength": "Simple, lightweight pipeline; multi-seed averages, informative ablations and shuffle controls, and strong MEG retrieval/reconstruction numbers.",
+   "weakness": "Incremental recombination of known multi-layer alignment; no EEG foundation-model baselines; cross-subject weak; baseline results borrowed; no code.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.16287",
+   "url_pdf": "https://arxiv.org/pdf/2612.16287",
+   "url_notebook": "https://arxiv.org/abs/2612.16287",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.15061",
+   "also_ids": null,
+   "source": "arXiv",
+   "title": "The Bonn EEG dataset was never designed for epilepsy diagnosis",
+   "authors": [
+    "Jeet Bandhu Lahiri",
+    "Puneet Aggarwal",
+    "Suman Kushwaha",
+    "Mridula Singh",
+    "Siddharth Panwar"
+   ],
+   "affiliations": [
+    "Indian Institute of Technology Mandi",
+    "Institute of Human Behaviour and Allied Sciences, Delhi",
+    "Max Super Speciality Hospital, Saket, New Delhi"
+   ],
+   "published": "2026-12-09",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Downstream applications",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Shows ten models (feature-based and deep) hit ~99% AUC on Bonn but fall to chance on routine scalp EEG, and that subject leakage explains inflated accuracy. Offers six appraisal questions.",
+   "strength": "Clear leakage-vs-no-leakage positive control; open code and clinical data; consistent message across ten models.",
+   "weakness": "Tiny cohort (10 held-out subjects), single seed and split, no brain foundation models tested; the core argument is already known.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.15061",
+   "url_pdf": "https://arxiv.org/pdf/2612.15061",
+   "url_notebook": "https://arxiv.org/abs/2612.15061",
+   "code_url": "https://github.com/jeetblahiri/bonn-epilepsy-diagnosis"
+  },
+  {
+   "id": "doi:10.64898/2026.04.20.719609",
+   "also_ids": null,
+   "source": "biorxiv",
+   "title": "Co-operating Mechanisms of Sentence Processing",
+   "authors": [
+    "Dunagan, D.",
+    "Low, D. S.",
+    "Yue, S.",
+    "Meyer, L.",
+    "Hale, J."
+   ],
+   "affiliations": [
+    "Johannes Gutenberg University Mainz",
+    "Johns Hopkins University",
+    "Max Planck Institute for Human Cognitive and Brain Sciences",
+    "University Hospital Münster",
+    "University of Georgia"
+   ],
+   "published": "2026-12-10",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Interpretability & NeuroAI",
+   "secondary_theme": "Interpretability & NeuroAI",
+   "modality": "MEG",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "MEG source-space TRF comparison of interpretable parser-based surprisal and cue-retrieval attention entropy against GPT-2 equivalents; finds overlapping ~400 ms responses.",
+   "strength": "Interpretable cognitive models linked to MEG with explicit, parallel linking hypotheses; sensible TRF pipeline.",
+   "weakness": "Only 23 subjects, no direct model comparison or unique-variance test; interpretive claims outrun evidence.",
+   "read_level": "full text",
+   "url_abs": "https://www.biorxiv.org/content/10.64898/2026.04.20.719609v2",
+   "url_pdf": "https://www.biorxiv.org/content/10.64898/2026.04.20.719609v2.full.pdf",
+   "url_notebook": "https://www.biorxiv.org/content/10.64898/2026.04.20.719609v2",
+   "code_url": ""
+  }
+ ],
+ "summary": {
+  "headline": "The one paper to read this week is the η study, a label-free, pre-registered way to measure what a frozen EEG foundation model has learned. Its finding is that pretraining captures brain state but not discharges, and loses spatial location to pooling. Alongside two more evaluation papers, one a leakage warning and one a negative result, the batch says that headline benchmark numbers are the weakest evidence about what these models know.",
+  "trends": [
+   {
+    "title": "Evaluation is turning diagnostic and skeptical",
+    "detail": "Three papers question what scores on EEG tasks actually mean: a probe of what FM representations encode, a leakage audit showing 99% AUC collapsing to chance, and a pre-registered null for FM embeddings on personality. Together they argue for controls such as random-init twins, subject-level splits and nuisance baselines (age, sex) before any FM claim.",
+    "paper_ids": [
+     "arxiv:2612.16910",
+     "arxiv:2612.15061",
+     "doi:10.31234/b3bu5_v1"
+    ]
+   },
+   {
+    "title": "EEG-to-image retrieval gains hinge on encoder choice",
+    "detail": "Both THINGS retrieval papers get strong results by changing the visual side (InternViT-6B spatial features, multi-stage CLIP RN50) rather than the EEG encoder. Neither includes EEG foundation-model baselines, so it is unclear how much of the gain comes from the brain side.",
+    "paper_ids": [
+     "doi:10.5281/zenodo.24963020",
+     "arxiv:2612.16287"
+    ]
+   },
+   {
+    "title": "BCI work stays outside the foundation-model frame",
+    "detail": "PILOT shows careful causal evaluation for calibration-free SSVEP at unseen frequencies using classical baselines. It is a protocol and a prior that a pretrained model would need to beat, not a comparison with one.",
+    "paper_ids": [
+     "doi:10.5281/zenodo.24963020",
+     "doi:10.64898/2026.12.07.772147"
+    ]
+   }
+  ],
+  "highlights": [
+   {
+    "id": "arxiv:2612.16910",
+    "what": "Introduces η, a label-free ABX discriminability index using controlled minimal pairs (state, IED, location) and random-init twins, and validates it pre-registered across 15 frozen EEG FMs.",
+    "why": "It is a ready-made probe for your JEPA checkpoints that needs no labels and is less affected by task-specific fine-tuning. The finding that pooling discards location bears directly on your choice of pooling and latent-prediction targets.",
+    "caveat": "Small patient numbers; the authors' own models rank top; cross-subject kNN performance isn't predicted."
+   },
+   {
+    "id": "arxiv:2612.15061",
+    "what": "Shows ten models reach ~99% AUC on the Bonn dataset but fall to chance on routine scalp EEG, with subject leakage explaining the inflation.",
+    "why": "It is a useful checklist for your clinical-facing benchmarks and for reviewing others' FM papers that report Bonn-style results. The leakage vs. no-leakage positive control is easy to adapt.",
+    "caveat": "Tiny held-out cohort, single split; the core point is already widely known."
+   },
+   {
+    "id": "doi:10.31234/b3bu5_v1",
+    "what": "A pre-registered test finds REVE embeddings and conventional features do not predict Big Five personality beyond age and sex in two datasets.",
+    "why": "It is a clean example of an age/sex-baseline control, which you should apply to any trait or phenotype probing on HBN-EEG. It also warns against over-reading demographics-driven embeddings.",
+    "caveat": "Only one FM (REVE) and linear elastic-net probes; the review was based on the abstract only."
+   },
+   {
+    "id": "doi:10.5281/zenodo.24963020",
+    "what": "Adds a residual conv bottleneck over frozen InternViT-6B spatial features, with MMD alignment and ridge gallery refinement, for THINGS EEG/MEG retrieval, reporting large SOTA gains.",
+    "why": "It is the stronger of the two retrieval papers for cross-modal alignment: it includes leave-one-subject-out evaluation and multi-seed ablations, and it shows what spatial visual features can add to your vision-side targets.",
+    "caveat": "Gains may come from the 6B backbone rather than the method; baselines use weaker encoders."
+   },
+   {
+    "id": "arxiv:2612.16287",
+    "what": "Uses frozen CLIP RN50 four-stage features as shared targets for EEG/MEG retrieval and for SDXL-Turbo reconstruction.",
+    "why": "It is a lightweight baseline for multi-layer visual alignment, useful as a cheap comparison point when you test whether an EEG FM encoder adds anything.",
+    "caveat": "Incremental; weak cross-subject results, borrowed baselines, no code, no EEG FM comparison."
+   }
+  ],
+  "skip_note": "Most of the batch lacked EEG foundation-model baselines, and several results rest on small cohorts or a single split."
+ }
+}
