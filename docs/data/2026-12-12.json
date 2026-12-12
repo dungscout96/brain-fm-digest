@@ -1,0 +1,243 @@
+{
+ "date": "2026-12-12",
+ "window": {
+  "from": "2026-12-09",
+  "to": "2026-12-12",
+  "days": 3
+ },
+ "sources": {
+  "conference_sites": "ok (21962)",
+  "arxiv_rss": "ok (0)",
+  "arxiv": "ok (16)",
+  "biorxiv": "ok (339)",
+  "openalex": "ok (370)"
+ },
+ "counts": {
+  "candidates": 15,
+  "relevant": 4,
+  "by_tier": {
+   "T1": 0,
+   "T2": 0,
+   "T3": 2,
+   "P": 2
+  },
+  "must_read": 0
+ },
+ "themes": [
+  "Pretraining methods",
+  "Architectures & tokenization",
+  "Scaling & efficiency",
+  "Multimodal alignment",
+  "Generalization & adaptation",
+  "Benchmarks & evaluation",
+  "Datasets",
+  "Interpretability & NeuroAI",
+  "Downstream applications",
+  "Other"
+ ],
+ "papers": [
+  {
+   "id": "doi:10.1111/jsr.70531",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "Lack of Consensus for Manual Mouse Sleep Scoring Limits Implementation of Automatic Deep Learning Models",
+   "authors": [
+    "Laura Rose",
+    "Alexander Neergaard Zahid",
+    "Javier García Ciudad",
+    "Christine Egebjerg",
+    "Louise Piilgaard",
+    "Frederikke Lynge Sørensen",
+    "Mie Maar Andersen",
+    "Tessa Radovanovic",
+    "Anastasia Tsopanidou",
+    "Maiken Nedergaard",
+    "Sébastien Arthaud",
+    "Renato Marciano Maciel",
+    "Christelle Peyron",
+    "Chiara Berteotti",
+    "Viviana Lo Martire",
+    "Alessandro Silvani",
+    "Giovanna Zoccoli",
+    "Micaela Borsa",
+    "Antoine Adamantidis",
+    "Morten Mørup",
+    "Birgitte Rahbek Kornum"
+   ],
+   "affiliations": [
+    "Centre de Recherche en Neurosciences de Lyon",
+    "Inselspital Bern",
+    "Technical University of Denmark",
+    "University Hospital of Bern",
+    "University of Bern",
+    "University of Bologna",
+    "University of Copenhagen",
+    "University of Rochester",
+    "Université Claude Bernard Lyon 1"
+   ],
+   "published": "2026-12-10",
+   "venue": "Journal of Sleep Research",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Generalization & adaptation",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 3,
+   "verdict": "SKIP",
+   "whats_new": "Cross-lab generalization benchmark of four existing mouse sleep-scoring models, a 10-expert inter-rater study on nine recordings, and retraining on five-site data.",
+   "strength": "Multi-lab data and a 10-expert inter-rater study quantify label noise, especially for REM.",
+   "weakness": "Not a foundation model; only four existing small models retrained, with few details visible from the abstract.",
+   "read_level": "abstract only",
+   "url_abs": "https://doi.org/10.1111/jsr.70531",
+   "url_pdf": "https://www.biorxiv.org/content/biorxiv/early/2026/03/30/2026.03.27.714381.full.pdf",
+   "url_notebook": "https://doi.org/10.1111/jsr.70531",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.3390/jimaging12120629",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "Deep Learning-Based Decoding of Visual Categories from EEG via CLIP Semantic Alignment",
+   "authors": [
+    "Akash Arunkumar",
+    "Ajayan Suriya Krishnakanth",
+    "Najeeb Mujeeb Rahman",
+    "Simi Surendran",
+    "Gayathri Radhabai Gopinathan Nair"
+   ],
+   "affiliations": [
+    "Amrita School of Computing, Amrita Vishwa Vidyapeetham, India",
+    "Amrita Vishwa Vidyapeetham",
+    "Chisholm Institute",
+    "Chisholm Institute, Melbourne, Australia"
+   ],
+   "published": "2026-12-09",
+   "venue": "Journal of Imaging",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Downstream applications",
+   "secondary_theme": "Multimodal alignment",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Small CNN-Transformer EEG encoder with cross-attention fusion, contrastively aligned to CLIP text embeddings of 80 category names on EEG-ImageNet; frozen Stable Diffusion renders the decoded category.",
+   "strength": "Candid about leakage: shows leave-one-participant-out decoding is at chance; three seeds, ablations, retrained baselines.",
+   "weakness": "Block-design confound: random split puts test trials in training blocks; 51% is not comparable to the 30/20 benchmark.",
+   "read_level": "full text",
+   "url_abs": "https://doi.org/10.3390/jimaging12120629",
+   "url_pdf": "https://www.mdpi.com/2313-433X/12/12/629/pdf",
+   "url_notebook": "https://doi.org/10.3390/jimaging12120629",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.31234/b3bu5_v2",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "Do EEG Foundation Models Find Personality in Resting Brain Activity? A Preregistered Test Against Age and Sex in Two Datasets",
+   "authors": [
+    "Takashi Nakao",
+    "Junya Hashimoto",
+    "Ryota Kobayashi",
+    "Jianhong Zhu",
+    "Shiho Kashihara",
+    "Tatsuru Honda",
+    "Kazuki Yamamoto"
+   ],
+   "affiliations": [
+    "Fukuoka Prefectural University",
+    "Fukuoka University",
+    "Hiroshima University"
+   ],
+   "published": "2026-12-09",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Downstream applications",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 4,
+   "verdict": "SKIM",
+   "whats_new": "Preregistered null test of whether frozen REVE embeddings predict Big Five traits beyond age/sex and handcrafted features, in two resting-EEG datasets.",
+   "strength": "Preregistered, age/sex baseline, artifact controls, many sensitivity analyses, deviation log, shared code and data.",
+   "weakness": "Only one FM (REVE), frozen with linear models; modest N; permutation test often degenerate (p=1).",
+   "read_level": "full text",
+   "url_abs": "https://doi.org/10.31234/b3bu5",
+   "url_pdf": "https://www.psyarxiv.org/files/266fb8382d09ddcce139415828944edceeabcf25f9a49ccf08c15a00ef1c4aaf/r3hzb_PsyArXiv_preprint_with_supplement_20261209.pdf",
+   "url_notebook": "https://doi.org/10.31234/b3bu5",
+   "code_url": "https://doi.org/10.17605/OSF.IO/SVTPB"
+  },
+  {
+   "id": "doi:10.64898/2026.12.09.772559",
+   "also_ids": null,
+   "source": "biorxiv",
+   "title": "Cross-session Neural Data Augmentation using Demixed Principal Component Analysis for Population Decoding",
+   "authors": [
+    "Attya, P. N.",
+    "Goolsby, B.",
+    "Abdullah, B. A.",
+    "Eldawlatly, S.",
+    "Oweiss, K."
+   ],
+   "affiliations": [
+    "University of Florida"
+   ],
+   "published": "2026-12-11",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Generalization & adaptation",
+   "secondary_theme": "Downstream applications",
+   "modality": "other",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Uses demixed PCA with single-trial transform/inverse to map non-reference sessions into a reference session's neuron space, generating synthetic trials to augment LSTM decoder training.",
+   "strength": "Addresses a real cross-session data-scarcity problem with an interpretable, linear latent approach.",
+   "weakness": "Single mouse PPC dataset, only LSTM vs real-data baseline; no foundation-model or alternative alignment baselines.",
+   "read_level": "abstract only",
+   "url_abs": "https://www.biorxiv.org/content/10.64898/2026.12.09.772559v1",
+   "url_pdf": "https://www.biorxiv.org/content/10.64898/2026.12.09.772559v1.full.pdf",
+   "url_notebook": "https://www.biorxiv.org/content/10.64898/2026.12.09.772559v1",
+   "code_url": ""
+  }
+ ],
+ "summary": {
+  "headline": "This is a one-paper batch, and the paper is a methods template rather than a new result. It preregisters a test of whether frozen REVE embeddings predict Big Five personality beyond age, sex and handcrafted features. Read it for the evaluation design (confound baselines, deviation log, sensitivity analyses), not for what it says about personality.",
+  "trends": [
+   {
+    "title": "Confound baselines becoming mandatory in FM evaluation",
+    "detail": "The paper treats age and sex as the baseline an EEG foundation model must beat, alongside handcrafted features and artifact controls. For any downstream claim about trait or clinical decoding, this is the bar reviewers will increasingly expect.",
+    "paper_ids": [
+     "doi:10.31234/b3bu5_v2"
+    ]
+   },
+   {
+    "title": "Preregistration arriving in brain-FM benchmarking",
+    "detail": "Preregistered hypotheses, a deviation log and shared code and data are rare in this area. The design limits are visible too: one frozen model, linear probes, modest N, and permutation tests that often degenerate (p=1).",
+    "paper_ids": [
+     "doi:10.31234/b3bu5_v2"
+    ]
+   }
+  ],
+  "highlights": [
+   {
+    "id": "doi:10.31234/b3bu5_v2",
+    "what": "Preregistered test of whether frozen REVE embeddings predict Big Five traits from resting EEG in two datasets, beyond age, sex and handcrafted features.",
+    "why": "It is a ready-made protocol for the benchmarking you are building: age/sex-controlled baselines, artifact controls and a deviation log. The same design could be applied to JEPA-style encoders on HBN-EEG phenotypes, where age is a strong confound.",
+    "caveat": "Only one model (REVE), frozen with linear probes; modest N; degenerate permutation p-values weaken inference."
+   }
+  ],
+  "skip_note": "Only one paper was screened this week, so there was little to filter; it scored novelty 2 and rigor 4, a SKIM rated on method rather than novelty."
+ }
+}
