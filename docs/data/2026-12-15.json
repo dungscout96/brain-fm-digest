@@ -1,0 +1,539 @@
+{
+ "date": "2026-12-15",
+ "window": {
+  "from": "2026-12-12",
+  "to": "2026-12-15",
+  "days": 3
+ },
+ "sources": {
+  "conference_sites": "ok (21962)",
+  "arxiv_rss": "ok (1359)",
+  "arxiv": "ok (18)",
+  "biorxiv": "ok (214)",
+  "openalex": "ok (347)"
+ },
+ "counts": {
+  "candidates": 36,
+  "relevant": 12,
+  "by_tier": {
+   "T1": 0,
+   "T2": 0,
+   "T3": 3,
+   "P": 9
+  },
+  "must_read": 0
+ },
+ "themes": [
+  "Pretraining methods",
+  "Architectures & tokenization",
+  "Scaling & efficiency",
+  "Multimodal alignment",
+  "Generalization & adaptation",
+  "Benchmarks & evaluation",
+  "Datasets",
+  "Interpretability & NeuroAI",
+  "Downstream applications",
+  "Other"
+ ],
+ "papers": [
+  {
+   "id": "doi:10.1177/15500594261514806",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "NeuroAlign-EEG: Sensor-Aware Neuro-Token Learning and Clinical Report Alignment for EEG Foundation Modeling",
+   "authors": [
+    "Hessa Alfraihi",
+    "Umar Raza Mukhtar",
+    "Nida Jabeen"
+   ],
+   "affiliations": [
+    "Princess Nourah bint Abdulrahman University",
+    "University of Management and Technology"
+   ],
+   "published": "2026-12-14",
+   "venue": "Clinical EEG and Neuroscience",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Architectures & tokenization",
+   "secondary_theme": "Multimodal alignment",
+   "modality": "EEG",
+   "novelty": 3,
+   "rigor": 2,
+   "verdict": "SKIM",
+   "whats_new": "Sensor-metadata-aware tokenizer (cross-attention compression plus RVQ into a fixed token grid) with EEG-report MIL alignment; EEG-only pretraining transferred to MEG.",
+   "strength": "Combines sensor-aware tokenization with clinical report alignment; tests reduced-montage and cross-modality (MEG) transfer; code released.",
+   "weakness": "Only the abstract was available; MEG evidence is a single small dataset, and tuning, baselines, and variance are unverified.",
+   "read_level": "abstract only",
+   "url_abs": "https://doi.org/10.1177/15500594261514806",
+   "url_pdf": "https://journals.sagepub.com/doi/pdf/10.1177/15500594261514806?download=true",
+   "url_notebook": "https://doi.org/10.1177/15500594261514806",
+   "code_url": "https://github.com/umeraza/Neuroalign"
+  },
+  {
+   "id": "doi:10.5281/zenodo.25182287",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "Do EEG Foundation Models Transfer Mental Workload Decoding Across Datasets? A Pre-Specified Evaluation",
+   "authors": [
+    "Rahul Katinni"
+   ],
+   "affiliations": [],
+   "published": "2026-12-14",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Generalization & adaptation",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Pre-specified cross-dataset mental workload evaluation of four EEG foundation models against tuned EEGNet and classical pipelines, with random-init twins, MDE-based interpretation, and LoRA calibration.",
+   "strength": "Pre-registered design with random-init twins, MDEs, tuned baselines, and honest negative findings.",
+   "weakness": "Narrow scope: one task, two transfer datasets, 14 channels, single-author Zenodo preprint without peer review.",
+   "read_level": "abstract only",
+   "url_abs": "https://doi.org/10.5281/zenodo.25182287",
+   "url_pdf": "",
+   "url_notebook": "https://doi.org/10.5281/zenodo.25182287",
+   "code_url": "https://github.com/rahul-2422/eeg-foundation-model-workload-transfer"
+  },
+  {
+   "id": "arxiv:2612.21455",
+   "also_ids": [],
+   "source": "arXiv",
+   "title": "Making Sense of Sleep at Home: Staging Sleep on Consumer-Grade Wearables from Physiological Foundation Models",
+   "authors": [
+    "Kanami Fukuoka",
+    "Shuntaro Suzuki",
+    "Komei Sugiura"
+   ],
+   "affiliations": [
+    "Keio University"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Downstream applications",
+   "modality": "multi",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Benchmarks 16 pretrained models (PSG, EEG, PPG, time-series FMs) via linear probing for wearable sleep staging on one dataset; adds CKA and pairwise fusion analysis.",
+   "strength": "Broad comparison of 16 FMs across four categories, including nested data-fraction and fusion analyses.",
+   "weakness": "Single 96-subject healthy dataset, one 72/12/12 split, no seeds or tests; scratch baselines unclear.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.21455",
+   "url_pdf": "https://arxiv.org/pdf/2612.21455",
+   "url_notebook": "https://arxiv.org/abs/2612.21455",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.19056",
+   "also_ids": null,
+   "source": "arXiv",
+   "title": "BioLT: Streaming Biosignal Modeling",
+   "authors": [
+    "Jinpei Han",
+    "Yuxuan Liu",
+    "Wei Tang",
+    "Louise Thwaites",
+    "David A. Clifton",
+    "Xiao Gu"
+   ],
+   "affiliations": [
+    "Imperial College London",
+    "University of Oxford"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Architectures & tokenization",
+   "secondary_theme": "Downstream applications",
+   "modality": "multi",
+   "novelty": 3,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Streaming causal decoder over window-level features/FM embeddings, adding elapsed-time gap input and a compressed memory bank supervised by cumulative summary statistics, evaluated on ECG/PPG/EEG detection and forecasting.",
+   "strength": "Broad multi-modality evaluation with many FM embeddings, 3 seeds, strong Transformer-XL/Mamba-3 baselines, useful ablations.",
+   "weakness": "Modest EEG evidence; high variance, forecasting mixed (CHB-MIT loses); small architectural novelty; single 60/20/20 split; no code.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.19056",
+   "url_pdf": "https://arxiv.org/pdf/2612.19056",
+   "url_notebook": "https://arxiv.org/abs/2612.19056",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.19514",
+   "also_ids": [
+    "openalex:W7252307472"
+   ],
+   "source": "arXiv",
+   "title": "Cross-Subject Visual Brain Decoding from Unlabeled Sessions",
+   "authors": [
+    "Shen Xu",
+    "Hui Chen",
+    "Vikas Singh"
+   ],
+   "affiliations": [
+    "Peking University",
+    "University of Wisconsin–Madison"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Generalization & adaptation",
+   "secondary_theme": "Downstream applications",
+   "modality": "EEG",
+   "novelty": 3,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Transductive unlabeled-session calibration for cross-subject EEG/MEG image retrieval: shared regularized affine correction from soft targets plus occupancy-penalized transport, then self-training encoder refinement.",
+   "strength": "Large gains across three datasets, with informative ablations (frozen encoders, transfer to held-out responses, repetition budget).",
+   "weakness": "Transductive setup exploits the known uniform one-response-per-image gallery of 200; unclear this transfers beyond closed-set benchmark protocols.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.19514",
+   "url_pdf": "https://arxiv.org/pdf/2612.19514",
+   "url_notebook": "https://arxiv.org/abs/2612.19514",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.19212",
+   "also_ids": null,
+   "source": "arXiv",
+   "title": "Quantifying Identity Leakage in Repeated-Measurement Machine Learning",
+   "authors": [
+    "Mihir Parashar",
+    "Aarya Bajaj"
+   ],
+   "affiliations": [
+    "Illinois Mathematics and Science Academy, Aurora, Illinois, USA",
+    "University of Wisconsin–Madison, Madison, Wisconsin, USA"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Generalization & adaptation",
+   "modality": "other",
+   "novelty": 2,
+   "rigor": 3,
+   "verdict": "SKIP",
+   "whats_new": "A pre-training audit estimating identity leakage as re-identifiability times label determinacy, with an identity-only classifier baseline, validated mainly on gait datasets plus one EEG set.",
+   "strength": "Simple, measurable pre-training audit; careful controls, bootstrap intervals, and a concrete reimplementation of a published gait result.",
+   "weakness": "Core bound is trivial; not a brain foundation-model paper; EEG evidence is one small UCI dataset.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.19212",
+   "url_pdf": "https://arxiv.org/pdf/2612.19212",
+   "url_notebook": "https://arxiv.org/abs/2612.19212",
+   "code_url": "https://github.com/MihirParashar/gait-leakage-benchmark"
+  },
+  {
+   "id": "arxiv:2612.20103",
+   "also_ids": [
+    "openalex:W7252306786"
+   ],
+   "source": "arXiv",
+   "title": "An Evaluation of the Universal Brain Model on the EEG-FM-Compass Benchmark",
+   "authors": [
+    "Dingkun Liu",
+    "Zhu Chen",
+    "Zelong Yu",
+    "Yuheng Chen",
+    "Qifeng Li",
+    "Yaozhi Wen",
+    "Dongrui Wu"
+   ],
+   "affiliations": [
+    "Huazhong University of Science and Technology",
+    "Zhongguancun Academy"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Benchmarks & evaluation",
+   "secondary_theme": "Generalization & adaptation",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Independent evaluation of Meta's UBM-Base on the EEG-FM-Compass benchmark (13 datasets, two protocols), plus a frozen pretrained vs. random-encoder probe comparison.",
+   "strength": "Broad, standardized comparison on identical splits against 20 prior methods, with a random-init control and overlap-aware re-ranking.",
+   "weakness": "Unequal tuning: the two new models got multiple checkpoints/configs while baselines kept final-epoch published scores; pretraining overlap on most datasets.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.20103",
+   "url_pdf": "https://arxiv.org/pdf/2612.20103",
+   "url_notebook": "https://arxiv.org/abs/2612.20103",
+   "code_url": "https://github.com/Dingkun0817/EEG-FM-Benchmark"
+  },
+  {
+   "id": "arxiv:2612.21046",
+   "also_ids": [],
+   "source": "arXiv",
+   "title": "Human Gaze Reveals Task-Dependent Alignment Between Vision Model Depth and Human Visual Cortex",
+   "authors": [
+    "Zihuan Zhang",
+    "Zehao Wen",
+    "Tianmin Shu",
+    "Ernst Niebur"
+   ],
+   "affiliations": [
+    "Department of Computer Science, Johns Hopkins University",
+    "Mind/Brain Institute, Johns Hopkins University"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Interpretability & NeuroAI",
+   "secondary_theme": "Benchmarks & evaluation",
+   "modality": "fMRI",
+   "novelty": 2,
+   "rigor": 3,
+   "verdict": "SKIP",
+   "whats_new": "Linear fixation-prediction and fMRI-encoding readouts on four depths of fifteen frozen vision models, showing depth-wise co-variation and a search-induced shift toward deeper layers and higher cortex.",
+   "strength": "Careful stats: within-model centering, dependence-aware permutations, bootstraps, many sensitivity analyses; code and derived data released.",
+   "weakness": "Only 4 NSD subjects and 60 correlated model-depth points; no brain FMs; fMRI not task-matched, so claims are speculative.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.21046",
+   "url_pdf": "https://arxiv.org/pdf/2612.21046",
+   "url_notebook": "https://arxiv.org/abs/2612.21046",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.64898/2026.12.10.772918",
+   "also_ids": null,
+   "source": "biorxiv",
+   "title": "Surprise in the Mind and Brain Tracks Representational Prediction Error in Large Language Models",
+   "authors": [
+    "Zhang, Z.",
+    "Summe, I.",
+    "Park, J.",
+    "Gollapudi, K.",
+    "Leong, Y. C.",
+    "Rosenberg, M. D."
+   ],
+   "affiliations": [
+    "1. Department of Psychology, University of Chicago; 2. Institute for Mind and Biology, University of Chicago; 3. Department of Psychology, Columbia University",
+    "University of Chicago"
+   ],
+   "published": "2026-12-14",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Interpretability & NeuroAI",
+   "secondary_theme": "Interpretability & NeuroAI",
+   "modality": "fMRI",
+   "novelty": 3,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Representational prediction error: LLM embedding similarity between predicted and actual story events, correlated with human surprise ratings and an fMRI-based surprise signature.",
+   "strength": "Cross-lingual replication and convergence of behavioral and fMRI-based surprise measures.",
+   "weakness": "Not a brain foundation model; only two stories, and the abstract gives no baselines or controls.",
+   "read_level": "abstract only",
+   "url_abs": "https://www.biorxiv.org/content/10.64898/2026.12.10.772918v1",
+   "url_pdf": "https://www.biorxiv.org/content/10.64898/2026.12.10.772918v1.full.pdf",
+   "url_notebook": "https://www.biorxiv.org/content/10.64898/2026.12.10.772918v1",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.64898/2026.07.14.738305",
+   "also_ids": null,
+   "source": "biorxiv",
+   "title": "Evidence of predictive information compression in latent space in humans during speech listening",
+   "authors": [
+    "Corsini, A.",
+    "Schneider, S.",
+    "Tomassini, A.",
+    "Pedani, L.",
+    "Fadiga, L.",
+    "D'Ausilio, A."
+   ],
+   "affiliations": [
+    "Istituto Italiano di Tecnologia",
+    "University of Ferrara"
+   ],
+   "published": "2026-12-13",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Interpretability & NeuroAI",
+   "secondary_theme": "Multimodal alignment",
+   "modality": "EEG",
+   "novelty": 3,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Compares compression, predictive reconstruction, and latent-space predictive-information models of speech against EEG, claiming latent predictive compression best explains neural activity and perception.",
+   "strength": "Theory-driven comparison of competing computational principles linked to both EEG encoding and perceptual performance.",
+   "weakness": "Abstract only; not a foundation model, and unclear dataset size, baselines, controls, and statistics.",
+   "read_level": "abstract only",
+   "url_abs": "https://www.biorxiv.org/content/10.64898/2026.07.14.738305v2",
+   "url_pdf": "https://www.biorxiv.org/content/10.64898/2026.07.14.738305v2.full.pdf",
+   "url_notebook": "https://www.biorxiv.org/content/10.64898/2026.07.14.738305v2",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.22095",
+   "also_ids": [],
+   "source": "arXiv",
+   "title": "Self-Supervised Hierarchical Representation Learning for Neurological Outcome Prediction from Single-Timepoint EEG After Cardiac Arrest",
+   "authors": [
+    "Nabil Hezil",
+    "Ahmed Bouridane",
+    "Ahcene Bounceur",
+    "Rifat Hamoudi"
+   ],
+   "affiliations": [
+    "CRSTDLA, Algiers",
+    "University College London",
+    "University of Sharjah"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Downstream applications",
+   "secondary_theme": "Pretraining methods",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Hierarchical MAE+SupCon-pretrained ConvNeXt-Transformer EEG encoder with sequence aggregation and clinical cross-attention fusion for post-cardiac-arrest outcome prediction on I-CARE.",
+   "strength": "Honest paired-bootstrap ablation showing fusion gain over clinical-only is not significant.",
+   "weakness": "SSL pretrained on full cohort before CV (leakage admitted); no brain-FM baselines; single dataset; SSL not ablated.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.22095",
+   "url_pdf": "https://arxiv.org/pdf/2612.22095",
+   "url_notebook": "https://arxiv.org/abs/2612.22095",
+   "code_url": ""
+  },
+  {
+   "id": "arxiv:2612.19523",
+   "also_ids": [
+    "openalex:W7252307567"
+   ],
+   "source": "arXiv",
+   "title": "NeuroWave: A Hybrid Foundation Model and Wavelet Framework for EEG-Based Parkinson's Disease Detection",
+   "authors": [
+    "Sarina Heshmati",
+    "Yasamin Tafakor",
+    "Omid Saghatchian",
+    "Fatemeh Shakeri"
+   ],
+   "affiliations": [
+    "Amirkabir University of Technology",
+    "Amirkabir University of Technology, Tehran, Iran",
+    "Shahid Beheshti University",
+    "Shahid Beheshti University, Tehran, Iran"
+   ],
+   "published": "2026-12-15",
+   "venue": "",
+   "tier": "P",
+   "rank_tier": "P",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Downstream applications",
+   "secondary_theme": "Benchmarks & evaluation",
+   "modality": "EEG",
+   "novelty": 1,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Concatenates frozen NeuroGPT, CBraMod or LEAD embeddings with 110-dim sym4 wavelet energy features for PD vs HC classification, evaluated on two datasets with chunk-based and subject-disjoint splits.",
+   "strength": "Candid about chunk-level leakage; label-corruption probe and subject-disjoint evaluation are included.",
+   "weakness": "Tiny test sets (14 and 31 subjects), 3 seeds, no significance tests; hybrid gains are within noise.",
+   "read_level": "full text",
+   "url_abs": "https://arxiv.org/abs/2612.19523",
+   "url_pdf": "https://arxiv.org/pdf/2612.19523",
+   "url_notebook": "https://arxiv.org/abs/2612.19523",
+   "code_url": ""
+  }
+ ],
+ "summary": {
+  "headline": "The most useful papers this week are about evaluation, not new architectures. Two independent studies, one on cross-dataset workload decoding and one on UBM-Base in EEG-FM-Compass, use random-init controls and tuned baselines, and both suggest that foundation-model gains are smaller and less certain than the headline numbers imply. If you benchmark brain foundation models, treat these as a template, and be cautious about the architecture papers, whose evidence is thin.",
+  "trends": [
+   {
+    "title": "Random-init controls become standard in FM evaluation",
+    "detail": "Both evaluation papers compare pretrained encoders against random-initialized twins and tuned classical or EEGNet baselines, which separates what pretraining adds from what the architecture already provides. Both also expose protocol problems such as unequal tuning budgets and pretraining/test overlap.",
+    "paper_ids": [
+     "doi:10.5281/zenodo.25182287",
+     "arxiv:2612.20103"
+    ]
+   },
+   {
+    "title": "Tokenization is shifting toward sensor-aware, montage-flexible designs",
+    "detail": "NeuroAlign-EEG conditions tokens on sensor metadata and compresses them into a fixed grid via RVQ. It tests reduced montages and MEG transfer, and adds clinical report alignment. BioLT approaches the same problem from the other side, adding streaming memory on top of frozen FM embeddings. Both claims rest on modest EEG evidence.",
+    "paper_ids": [
+     "doi:10.1177/15500594261514806",
+     "arxiv:2612.19056"
+    ]
+   },
+   {
+    "title": "Test-time adaptation for cross-subject decoding",
+    "detail": "Unlabeled-session calibration gives large cross-subject retrieval gains on EEG/MEG, but it depends on closed-set benchmark structure. This is a reminder that adaptation gains can come from the protocol rather than the representation.",
+    "paper_ids": [
+     "arxiv:2612.19514"
+    ]
+   }
+  ],
+  "highlights": [
+   {
+    "id": "arxiv:2612.20103",
+    "what": "Independently evaluates Meta's UBM-Base on 13 datasets of EEG-FM-Compass under two protocols against 20 prior methods, with a frozen pretrained vs. random-encoder probe comparison.",
+    "why": "This is the closest thing here to a benchmark you could reuse or cite, and it shows how pretraining overlap and unequal tuning can distort rankings of foundation models. Its random-encoder probe is a cheap control to add to your own JEPA evaluations.",
+    "caveat": "New models got multiple configs while baselines kept published scores; pretraining overlaps most datasets."
+   },
+   {
+    "id": "doi:10.5281/zenodo.25182287",
+    "what": "Runs a pre-specified cross-dataset mental workload evaluation of four EEG foundation models against tuned EEGNet and classical pipelines, with random-init twins, MDEs and LoRA calibration, and reports negative findings honestly.",
+    "why": "The design (pre-registration, minimum detectable effects, tuned baselines) is the rigor your benchmarking work should aim for. The negative transfer results are a useful prior for clinical and BCI claims.",
+    "caveat": "One task, two transfer datasets, 14 channels, unreviewed single-author preprint."
+   },
+   {
+    "id": "doi:10.1177/15500594261514806",
+    "what": "Proposes NeuroAlign-EEG, a sensor-metadata-aware tokenizer (cross-attention compression plus RVQ) with EEG-report MIL alignment, pretrained on EEG only and transferred to MEG.",
+    "why": "It addresses montage heterogeneity and language alignment together, both relevant to cross-modal foundation models. The released code makes it a practical tokenizer baseline to compare against.",
+    "caveat": "Abstract-only screening; MEG evidence is one small dataset, with baselines and variance unverified."
+   },
+   {
+    "id": "arxiv:2612.19514",
+    "what": "Calibrates cross-subject EEG/MEG image retrieval from unlabeled sessions using a regularized affine correction, occupancy-penalized transport, and self-training, with large gains on three datasets.",
+    "why": "If you align EEG with vision, it shows how much cross-subject performance can be recovered without labels. Its ablations on frozen encoders are informative for judging representation quality.",
+    "caveat": "Exploits the known uniform 200-image gallery; may not transfer outside closed-set protocols."
+   },
+   {
+    "id": "arxiv:2612.19056",
+    "what": "BioLT is a streaming causal decoder over window-level features or FM embeddings, with a time-gap input and a compressed memory bank, evaluated on ECG/PPG/EEG detection and forecasting.",
+    "why": "It is relevant for online BCI and seizure monitoring, and it tests many FM embeddings as inputs, which gives a downstream view of embedding quality.",
+    "caveat": "Modest EEG evidence, high variance, CHB-MIT forecasting loses, single split, no code."
+   }
+  ],
+  "skip_note": "All five papers were screened as skim-level; the common weaknesses are narrow dataset coverage, single splits or small transfer sets, and unequal baseline tuning."
+ }
+}
