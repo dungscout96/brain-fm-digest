@@ -9,16 +9,16 @@
   "conference_sites": "ok (21962)",
   "arxiv_rss": "ok (755)",
   "arxiv": "ok (24)",
-  "biorxiv": "ok (314)",
-  "openalex": "ok (270)"
+  "biorxiv": "ok (413)",
+  "openalex": "ok (433)"
  },
  "counts": {
-  "candidates": 30,
-  "relevant": 12,
+  "candidates": 10,
+  "relevant": 15,
   "by_tier": {
    "T1": 0,
-   "T2": 0,
-   "T3": 0,
+   "T2": 1,
+   "T3": 2,
    "P": 12
   },
   "must_read": 1
@@ -36,6 +36,109 @@
   "Other"
  ],
  "papers": [
+  {
+   "id": "doi:10.1038/s42003-026-11645-3",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "Second language proficiency modulates layer and region-dependent alignment between brain activity and large language models",
+   "authors": [
+    "Rieko Kubo",
+    "Shinji Nishimoto",
+    "Tomoya Nakai"
+   ],
+   "affiliations": [
+    "Center for Information and Neural Networks",
+    "Institute of Science Tokyo",
+    "National Institute of Information and Communications Technology",
+    "National Institute of Information and Communications Technology (NICT), Center for Information and Neural Networks",
+    "The University of Osaka",
+    "The University of Tokyo"
+   ],
+   "published": "2026-12-15",
+   "venue": "Communications Biology",
+   "tier": "T2",
+   "rank_tier": "T2",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Interpretability & NeuroAI",
+   "secondary_theme": "Interpretability & NeuroAI",
+   "modality": "fMRI",
+   "novelty": 3,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Uses an LLM-independent L2 proficiency score as an external criterion to show proficiency-related brain-LLM alignment peaks at intermediate layers, not the shallow layers where overall alignment peaks.",
+   "strength": "Model-free behavioral anchor, run-wise CV, permutation tests, signal-quality controls, three LLMs, data and code released.",
+   "weakness": "Small effects (few ROIs significant, n=54), signal-quality confounds only partly ruled out, no L1 baseline, correlational.",
+   "read_level": "full text",
+   "url_abs": "https://doi.org/10.1038/s42003-026-11645-3",
+   "url_pdf": "",
+   "url_notebook": "https://doi.org/10.1038/s42003-026-11645-3",
+   "code_url": "https://doi.org/10.5281/zenodo.15671640"
+  },
+  {
+   "id": "doi:10.5281/zenodo.25218964",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "Zero-Shot Forecasting of Scalp EEG with Time-Series Foundation Models: From Forecasts to Seizure Warnings",
+   "authors": [
+    "Meenal Gurbaxani"
+   ],
+   "affiliations": [],
+   "published": "2026-12-15",
+   "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Downstream applications",
+   "secondary_theme": "Generalization & adaptation",
+   "modality": "EEG",
+   "novelty": 2,
+   "rigor": 3,
+   "verdict": "SKIM",
+   "whats_new": "Zero-shot evaluation of general time-series foundation models (Chronos-2, TimesFM) forecasting EEG features, then testing whether forecasts improve seizure warning via a shared risk model with a history-only control.",
+   "strength": "Honest negative result with a history-only control isolating pretraining's contribution; leave-one-patient-out evaluation.",
+   "weakness": "Single dataset (CHB-MIT); seizure warning no better than chance, so downstream claims are weak.",
+   "read_level": "abstract only",
+   "url_abs": "https://doi.org/10.5281/zenodo.25218964",
+   "url_pdf": "",
+   "url_notebook": "https://doi.org/10.5281/zenodo.25218964",
+   "code_url": ""
+  },
+  {
+   "id": "doi:10.21203/rs.3.rs-12082965/v1",
+   "also_ids": null,
+   "source": "OpenAlex",
+   "title": "Artificial Intelligence-Driven Brain–Computer Interfaces for Physiological and Psychological Rehabilitation: A Systematic Review of Recording Modalities, Learning Algorithms and Clinical Evidence",
+   "authors": [
+    "Ferdeen Bakht",
+    "Fahad Sherwani"
+   ],
+   "affiliations": [
+    "National University of Computer and Emerging Sciences",
+    "National University of Computer and Emerging Sciences, Karachi, Pakistan"
+   ],
+   "published": "2026-12-15",
+   "venue": "Research Square",
+   "tier": "T3",
+   "rank_tier": "T3",
+   "bigtech": [],
+   "neurips26": false,
+   "theme": "Other",
+   "secondary_theme": "Benchmarks & evaluation",
+   "modality": "multi",
+   "novelty": 2,
+   "rigor": 2,
+   "verdict": "SKIP",
+   "whats_new": "Broad narrative review of AI-driven BCIs across recording modalities, algorithms, and clinical evidence in physical and psychiatric rehabilitation, with a TUAB foundation-model comparison table taken from published papers.",
+   "strength": "Useful synthesis of clinical effect sizes and the data-leakage/blinding caveats (segment vs subject splits, blinded neurofeedback nulls).",
+   "weakness": "Weak PRISMA: Google Scholar/arXiv only, title-based screening of 86k to 139 records, no risk-of-bias tool, and thin foundation-model coverage.",
+   "read_level": "full text",
+   "url_abs": "https://doi.org/10.21203/rs.3.rs-12082965/v1",
+   "url_pdf": "https://www.researchsquare.com/article/rs-12082965/v1.pdf?c=1797339346000",
+   "url_notebook": "https://doi.org/10.21203/rs.3.rs-12082965/v1",
+   "code_url": ""
+  },
   {
    "id": "arxiv:2612.24909",
    "also_ids": [],
@@ -553,74 +656,73 @@
   }
  ],
  "summary": {
-  "headline": "Two papers matter most this week. A unified any-to-any model across EEG, MEG, fMRI and invasive recordings, anchored on images, is the closest thing here to your cross-modal alignment agenda. Meanwhile, the stronger evaluation papers (SECI, the cardiac-arrest study) report that decoders mostly learn priors and that a frozen brain FM did not beat qEEG on its primary endpoint. The EEG-FM pretraining papers keep scaling data and tweaking channel handling, while their baselines and evidence remain weak.",
+  "headline": "Cross-modal brain foundation models and evaluation honesty are the two stories this week. The one must-read (2612.24909) unifies EEG, MEG, fMRI and invasive recordings in an image-anchored space, which is close to your cross-modal alignment agenda. Several careful negative results (seizure forecasting, cardiac-arrest prognosis, brain-to-video decoding) show that frozen or pretrained representations often fail to beat simple controls once those controls are run.",
   "trends": [
    {
-    "title": "Scale claims outpace evaluation rigor",
-    "detail": "MIND-EEG (800k hours, mostly private clinical data, single-run scaling) and NERVE (small gains, near-chance baselines on some sets) both claim wins on shaky comparisons. The cardiac-arrest study, by contrast, shows what a pre-registered frozen-FM evaluation looks like when the result is null.",
+    "title": "Scaling EEG FMs, with weak evidence",
+    "detail": "MIND-EEG (800k hours), NERVE and TNT push heterogeneous-montage handling through coordinate-based channel embeddings and tokenizers. Each is undercut by a methodological gap: single-run scaling, near-chance baselines, or baselines fine-tuned without channel dropout.",
     "paper_ids": [
      "arxiv:2612.24072",
      "arxiv:2612.23873",
-     "doi:10.64898/2026.12.11.26370282"
-    ]
-   },
-   {
-    "title": "Controls reveal decoders learn priors",
-    "detail": "SECI's recording-exchange controls and blinded audits suggest brain-conditioned video decoders barely use stimulus-specific neural signal. This is a warning for any language or vision alignment evaluation that lacks shuffled-recording baselines.",
-    "paper_ids": [
-     "arxiv:2612.23690",
-     "arxiv:2612.24909"
-    ]
-   },
-   {
-    "title": "Channel-agnostic architectures converge",
-    "detail": "NERVE, MIND-EEG and TNT all handle arbitrary montages via electrode coordinates, topographic embeddings or learned channel routing. The unresolved issue is fair baselines, since TNT's robustness gap partly comes from FM baselines fine-tuned without channel dropout.",
-    "paper_ids": [
-     "doi:10.64898/2026.12.11.26370282",
-     "arxiv:2612.23873",
-     "arxiv:2612.24072",
      "arxiv:2612.24876"
+    ]
+   },
+   {
+    "title": "Negative results from proper controls",
+    "detail": "History-only controls, pre-registration and recording-exchange tests show that pretrained or frozen models add little in seizure warning, cardiac-arrest prognosis and brain-to-video decoding. Decoders mostly learn priors, not stimulus-specific neural information.",
+    "paper_ids": [
+     "doi:10.5281/zenodo.25218964",
+     "doi:10.64898/2026.12.11.26370282",
+     "arxiv:2612.23690"
+    ]
+   },
+   {
+    "title": "Cross-modal and cross-species brain alignment",
+    "detail": "Work is moving toward shared latent spaces across recording modalities and anchoring brain-model alignment to external criteria. One paper uses an image-anchored space across species; another uses a behavioral proficiency score to localize brain-LLM alignment.",
+    "paper_ids": [
+     "arxiv:2612.24909",
+     "doi:10.1038/s42003-026-11645-3"
     ]
    }
   ],
   "highlights": [
    {
     "id": "arxiv:2612.24909",
-    "what": "Jointly pretrains one any-to-any model on EEG, MEG, fMRI, MUA and LFP (4.4M trials) with an image-anchored shared space, and converts neural signals across species.",
-    "why": "It is a direct template for EEG-fMRI-vision alignment, with held-out individuals, FM baselines, scaling analysis and multiple-comparison correction. Check how the image anchor behaves for EEG specifically.",
-    "caveat": "Baselines differ in data and budget; scaling fit uses three points; few held-out animals."
+    "what": "A unified any-to-any foundation model pretrained on EEG, MEG, fMRI, MUA and LFP (4.4M trials) with an image-anchored shared space and cross-species signal conversion.",
+    "why": "It is the closest published template for your EEG-fMRI-vision alignment work. Its held-out-individual evaluation, FM baselines and scaling analysis are worth borrowing for your own benchmarking.",
+    "caveat": "Baselines differ in data and training budget; scaling fits use only three points."
    },
    {
     "id": "arxiv:2612.23690",
-    "what": "Adds social-event graphs to CineBrain clips and uses recording-exchange controls and blinded human audits to show decoders don't exploit stimulus-specific neural information.",
-    "why": "If you evaluate cross-modal EEG-to-language or vision decoding, these controls are the ones to copy. It also suggests many reported decoding gains may be prior-driven.",
-    "caveat": "Qwen-generated labels with low human agreement (F1 0.18); tiny audits; null results."
-   },
-   {
-    "id": "doi:10.64898/2026.12.11.26370282",
-    "what": "Tests frozen Meta Universal Brain Model embeddings against qEEG for post-cardiac-arrest outcome on I-CARE, pre-registered, and reports the null primary result.",
-    "why": "A clean clinical benchmark protocol (official split, bootstrap CIs, Holm correction, calibration) and an honest data point on whether frozen FM features beat handcrafted ones in a clinical setting.",
-    "caveat": "Single dataset, one FM, no strong deep-learning baselines."
+    "what": "SECI adds social-event graphs to CineBrain clips and uses recording-exchange controls and human audits, finding that brain-conditioned decoders mostly rely on priors.",
+    "why": "The recording-exchange control is a cheap, portable sanity check for any EEG-to-vision or language decoding claim you make or review.",
+    "caveat": "Reference labels are Qwen-generated with low human agreement (F1 0.18); audit samples are tiny."
    },
    {
     "id": "arxiv:2612.24072",
-    "what": "Pretrains an EEG FM on about 800k hours from 353 datasets with head-space coordinate normalization, topographic channel embeddings and physical-time RoPE, and compares to 16 FMs on 20 downstream sets.",
-    "why": "It is the largest pretraining corpus so far and a useful reference for scale and channel handling. The scale-versus-quality question is directly relevant to JEPA pretraining on HBN-EEG-sized public data.",
-    "caveat": "Single-run scaling with no seeds; about 93% of the corpus is private."
+    "what": "MIND-EEG pretrains on about 800k hours across 353 datasets, using head-space coordinate normalization, topographic channel embeddings and physical-time RoPE, and compares against 16 FMs on 20 downstream datasets.",
+    "why": "It is the scale benchmark for your pretraining work, and its channel-geometry and time-encoding choices are directly relevant to JEPA-style design.",
+    "caveat": "Scaling claims rest on single runs; about 93% of the corpus is private."
+   },
+   {
+    "id": "doi:10.64898/2026.12.11.26370282",
+    "what": "A frozen Meta Universal Brain Model's embeddings are compared with qEEG for post-cardiac-arrest outcome prediction on I-CARE under a pre-registered plan; the primary hypothesis was not confirmed.",
+    "why": "A rare pre-registered, Holm-corrected test of a frozen brain FM in a clinical setting, and it is a useful model for rigorous FM evaluation.",
+    "caveat": "One dataset, one FM, and no strong deep baselines for comparison."
+   },
+   {
+    "id": "doi:10.5281/zenodo.25218964",
+    "what": "Zero-shot Chronos-2 and TimesFM forecast EEG features, which feed a shared seizure-risk model with a history-only control; warning performance is no better than chance.",
+    "why": "It cleanly shows that generic time-series pretraining does not transfer to EEG forecasting, which strengthens the case for EEG-specific pretraining.",
+    "caveat": "Single dataset (CHB-MIT); the seizure-warning result is near chance."
    },
    {
     "id": "arxiv:2612.23873",
-    "what": "NERVE combines a noise-augmented temporal-spectral VQ tokenizer, a KoLeo uniformity regularizer and latent-group low-rank channel attention for noise-robust EEG representations.",
-    "why": "The uniformity regularizer and robustness analysis are relevant to representation-collapse concerns in self-supervised EEG pretraining, and code is available.",
-    "caveat": "Gains are small and near chance on real-world Alljoined; some baselines sit around 0.5."
-   },
-   {
-    "id": "arxiv:2612.24876",
-    "what": "TNT is a channel-agnostic hierarchical transformer for joint sleep staging and arousal detection from any PSG montage, trained on 72k nights.",
-    "why": "It offers a large, subject-disjoint, multi-montage test of channel-agnostic design in a clinical application, with five seeds and baselines trained on identical nights.",
-    "caveat": "FM baselines lacked channel dropout, so the robustness gap is partly unfair; no ablations."
+    "what": "NERVE combines a noise-augmented temporal-spectral VQ tokenizer, a KoLeo uniformity regularizer and low-rank latent-group channel attention for noise-robust EEG pretraining.",
+    "why": "The uniformity regularizer and the noise-robust tokenization are relevant to representation collapse and real-world noise in JEPA-style pretraining.",
+    "caveat": "Gains are small and near chance on Alljoined; baselines are weak on DEAP/NER."
    }
   ],
-  "skip_note": "The two preprints reviewed from abstracts only (RISE and the mouse electrophysiology atlas) were deprioritized because they are not EEG foundation models and their baselines and splits can't be verified."
+  "skip_note": "Mouse atlas, RISE (fMRI parcellation) and the L2-proficiency LLM-alignment paper were skimmed out as off-modality or low-novelty; several abstract-only or private-data papers also have unverifiable baselines."
  }
 }
